@@ -103,6 +103,50 @@ def kneel_bench(g):
     m = (g.at('elbowL') + g.at('elbowR') + g.at('shoulderL') + g.at('shoulderR')) / 4; g.box([0, m[1] - .11, m[2] + .02], [.95, .08, .30], PAD, .02); [g.beam([s * .38, 0, m[2] + .02], [s * .38, m[1] - .15, m[2] + .02], .05) for s in (-1, 1)]
 ex('Kneeling Cable Triceps Extension', 'tr', [dict(eb=118), dict(eb=10)], 3.2, REP, {**KN, 'lean': 64, 'hf': 34, 'u': (.04, 1, .22), 'el': (.12, .4, 1), 'tw': 172, 'nod': -10}, af='c', rig='overhead', gear=kneel_bench, camera=(1, .24, .5), **KNEEL)
 
+# --- placeholders, batch A: variants built from upstream helpers
+from sets.d_hinge import rdl, HM, bridge, GM, HB
+from sets.a_squat import smith
+from sets.n_power import seq, jump, fly, SIMPLE, SD, LO_, MID_, LN, JB, OL, CB, CM, FLOOR_, KNEE, POWER, EXT, HIGH, TALL, KS, KR
+from sets.g_push import pushup, PU
+rdl('Smith Machine Stiff-Legged Deadlift', HM, 82, .016, gear=smith)
+like('Machine Hack Squat', 'Narrow Stance Hack Squats', 'q g.7 ad.2', base=dict(fw=.048, fo=6))
+bridge('Smith Machine Hip Raise', GM, HB, prop='bar-heavy', arm='bar', barf='hips', gear=smith, camera=(.55, .45, 1))
+like('Barbell Wrist Curl', 'Finger Curls', 'fa', keys=[dict(wr=-48), dict(wr=30)])
+jump('Star Jump', SIMPLE(fly(.26, fw=.26, fp=30, u=(1, .55, .12), eb=10)), 2.9, 'q g.9 ca.8 sd.6 ab.5 h.4')
+SPL = lambda k, d=.20: {'drop': d, 'lean': 5, f'fz{k}': .36, f'fz{"L" if k == "R" else "R"}': -.38, f'fp{"L" if k == "R" else "R"}': 50, f'kn{"L" if k == "R" else "R"}': (.06, -.35, 1), 'u': (.22, -.75, .45)}
+jump('Split Jump', [(0, SPL('R')), (.18, SPL('R', .10)), (.30, fly(.22, fzR=.10, fzL=-.14, u=(.22, -.3, .9))), (.46, SPL('L')), (.68, SPL('L', .10)), (.80, fly(.22, fzR=-.14, fzL=.10, u=(.22, -.3, .9)))], 2.6, 'q g.9 h.6 ca.7 ad.4')
+seq('Clean Pull', 'h g.9 tp.8 lb.6 q.5 fa.4', [(0, FLOOR_), (.20, KNEE), (.34, POWER), (.44, EXT), (.56, EXT), (.72, KNEE), (.88, FLOOR_)], 4.2, CB, **OL)
+seq('Two-Arm Kettlebell Clean', 'g h.8 fd.6 tp.5 q.5 fa.4', [(0, dict(drop=.055, lean=58, h=(-.10, -.50, -.30), nod=-14)), (.16, dict(drop=.01, lean=8, h=(-.04, -.58, .20))), (.26, dict(drop=.0, lean=-2, h=(.0, -.28, .28), el=(.7, -.6, -.5))), (.36, dict(drop=.025, lean=0, **KR)), (.56, dict(drop=.004, **KR)), (.72, dict(drop=.0, lean=-2, h=(.0, -.28, .28), el=(.7, -.6, -.5))), (.86, dict(drop=.02, lean=14, h=(-.04, -.56, .22)))], 3.6, KS, arm='ik', root='bal', prop='kettlebell-rack', held='LR', load=.25, fast=True)
+
+# --- placeholders, batch B
+from sets.k_rows import down, ALTR
+from sets.q_mobility import rail
+like('Kettlebell Row', 'Alternating Kettlebell Row', keys=ALTR(down(56), (.13, -.20, .12)), times=ALT, seconds=5.2)
+like('Leg Swings (Front to Back)', 'Leg Lift', 'h g.5 ca.3', keys=[dict(hfL=0, kbL=6, apL=10), dict(hfL=-6, kbL=104, apL=24, lean=3)], times=(.05, .42, .56, .95), seconds=3.4, flow=False, soft=False)
+like('Standing Cable Hip Abduction', 'Side Leg Raises', 'ab g.7', keys=[dict(haL=-2, side=0), dict(haL=40, side=-7, pside=-4)], base=dict(h=(.62, 1.06, .10)), gear=rail)
+like('Fire Hydrants', 'Hip Circles (prone)', 'ab hf.7 g.7', keys=[dict(haR=2, hfR=88), dict(haR=46, hfR=90, pturn=4), dict(haR=34, hfR=106, pturn=3), dict(haR=6, hfR=102), dict(haR=12, hfR=58)], times=[0, .22, .46, .68, .86], seconds=3.6, flow=True)
+like('Nordic Hamstring Curl', 'Glute Ham Raise', 'h g.6 ca.3 lb.3')
+like('Seated Calf Raise', 'Barbell Seated Calf Raise', 'ca', base=dict(h=(.22, .11, .31)), keys=[dict(fp=-16, h=(.22, -.10, .31)), dict(fp=32, h=(.22, .02, .31))], prop='bar-light', held=None)
+pushup('Single-Arm Push-Up', 'ch tr.9 fd.7 co.7 ob.5', wide=.11, low=.24, base=dict(ha=11), armL='fk', hand=dict(uL=(.35, -.75, -.55), elL=(-1, -.1, -.35), ebL=95, twL=90))
+
+# --- placeholders, batch C: stretches and holds
+from sets.q_mobility import hold, SLOW, CAM, BY, wall, seated, HK, HKM
+from sets.i_raise import PASS
+from sets.b_lunge import back as lback, ON
+STAND = dict(fw=.085, fo=8, kn=(.1, 0, 1), drop=.004)
+hold('Middle Back Stretch', 'ob lb.6 ub.5', dict(twist=0), dict(twist=40, pturn=-4, look=16), {**STAND, **HIPS}, sec=6.4, root='high')
+CLASP = dict(u=(.10, -.05, 1), el=(.25, -.2, 1), eb=6, tw=150)
+hold('Upper Back Stretch', 'ub rd.7 tp.5', dict(**CLASP), dict(bend=14, nod=-16, sh=(0, .0, .045), u=(.06, -.02, 1)), {**STAND, **CLASP}, root='high')
+hold('Stomach Vacuum', 'co ob.5', dict(bend=0), dict(bend=3, nod=-3, sh=(0, .012, 0)), {**STAND, **HIPS}, sec=6.0, root='high')
+ex('Chest And Front Of Shoulder Stretch', 'ch fd.8 bi.3', [{**k, 'tw': 92} for k in PASS[:3]], 6.0, [(0, 0), (.06, 0), (.24, 1), (.40, 2), (.66, 2), (.82, 1), (.96, 0), (1, 0)], {**SW, 'eb': 6}, rig='overhead', gear=lambda g: g.bar(.16, .012, WOOD), root='high')
+hold('Standing Hip Flexors', 'hf q.6 g.3', lback('L', far=.42, deep=.05, lean=0, hip=(0, 0, -.16)), lback('L', far=.42, deep=.08, lean=-5, hip=(0, 0, -.12)), {**ON, **HIPS}, root='high')
+hold('Calf Stretch Hands Against Wall', 'ca h.3', dict(hip=(0, 0, .08), lean=24), dict(hip=(0, 0, .14), lean=30), {'fw': .07, 'fo': 6, 'fzR': .14, 'fzL': -.38, 'kn': (.1, 0, 1), 'knL': (.02, 0, 1), 'drop': .015, 'hL': (-.20, 1.38, .78), 'hR': (.20, 1.38, .78), 'th': (0, 1, .2), 'el': (.5, -.6, -.5)}, root='high', arm='ik', hand='w', gear=wall(.80, 2.0), camera=(1, .2, .55))
+SPIN = dict(hd=(.115, .155, -.02))
+from sets.q_mobility import SW_, TH
+from sets.i_raise import SEATB
+ex('Spinal Stretch', 'lb ob.8 ub.5', [dict(twist=0), dict(twist=38, look=14), dict(twist=30, lean=40, nod=-10), dict(twist=0)], 7.2, [(0, 0), (.06, 0), (.26, 1), (.40, 1), (.62, 2), (.78, 2), (.96, 3), (1, 3)], {**SEATB, 'lean': 1, **HEAD}, **SW_)
+ex('Seated Glute', 'g ab.5 lb.3', [dict(lean=4), dict(lean=34, nod=-10)], 6.0, SLOW, {**SEATB, **TH, 'hfR': 100, 'kbR': 98, 'haR': 34, 'hrR': 56, 'apR': 10}, legR='fk', **SW_)
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
