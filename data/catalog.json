@@ -35669,5 +35669,237 @@
   "frames": 90,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "one-arm-kettlebell-front-squat",
+  "name": "One Arm Kettlebell Front Squat",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.8
+   },
+   {
+    "name": "Core",
+    "share": 0.6
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-lunge-press",
+  "name": "Kettlebell Lunge Press",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.7
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.7
+   },
+   {
+    "name": "Triceps",
+    "share": 0.5
+   },
+   {
+    "name": "Core",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-offset-reverse-lunge-and-press",
+  "name": "Kettlebell Offset Reverse Lunge and Press",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.7
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.7
+   },
+   {
+    "name": "Core",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 210,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-rotational-lunge",
+  "name": "Kettlebell Rotational Lunge",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.7
+   },
+   {
+    "name": "Obliques",
+    "share": 0.7
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 210,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-sumo-high-pull",
+  "name": "Kettlebell Sumo High Pull",
+  "muscles": [
+   {
+    "name": "Traps",
+    "share": 1.0
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.8
+   },
+   {
+    "name": "Glutes",
+    "share": 0.7
+   },
+   {
+    "name": "Quads",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 108,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "landmine-single-arm-overhead-hold",
+  "name": "Landmine Single-Arm Overhead Hold",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "barbell-zercher-hold",
+  "name": "Barbell Zercher Hold",
+  "muscles": [
+   {
+    "name": "Upper Back",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.8
+   },
+   {
+    "name": "Biceps",
+    "share": 0.6
+   },
+   {
+    "name": "Quads",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]

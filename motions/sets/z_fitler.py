@@ -603,6 +603,22 @@ ex('Dumbbell Curl and Press', 'bi fd.8 sd.5 tr.6', [{'h': (.16, -.56, .02), 'el'
 FP = keys_of('Cable Rope Face Pulls')
 ex('Dumbbell Face Pull', 'rd ub.7 tp.5', [{'h': (.0, -.30, .40), 'th': (-1, 0, 0), 'el': (.9, -.6, 0), 'lean': 50, 'drop': .07}, {'h': (.16, .06, .10), 'th': (-1, 0, 0), 'el': (1, .1, -.35), 'lean': 50, 'drop': .07}], 3.0, REP, {'fw': .09, 'fo': 10, 'kn': (.2, 0, 1)}, root='high', arm='ik', af='c', prop='dumbbell', held='LR', load=.1, camera=(1, .2, .8))
 
+# --- RepDB batch 16: kettlebell and landmine variants
+MS = keys_of('Single Arm Kettlebell Military Press to Side'); R0, R1 = MS
+like('Single Arm Kettlebell Military Press to Side', 'One Arm Kettlebell Front Squat', 'q g.8 co.6 ub.3', keys=[{**R0, 'drop': .004}, {**R0, 'drop': .24, 'lean': 18}], base={'fw': .11, 'fo': 16, 'kn': (.3, 0, 1)}, seconds=4.0, root='high')
+LUN = {'drop': .215, 'lean': 4, 'hip': (0, 0, -.2852), 'fzR': -.62, 'fpR': 50, 'knR': (.06, -.35, 1)}
+FWL = {'drop': .215, 'lean': 4, 'hip': (0, 0, .31), 'fzR': .62, 'fpL': 50, 'knL': (.06, -.35, 1)}
+like('Single Arm Kettlebell Military Press to Side', 'Kettlebell Lunge Press', 'q g.7 fd.7 tr.5 co.4', keys=[{**R0, 'drop': .004}, {**R0, **FWL}, {**R1, **FWL}, {**R0, **FWL}, {**R0, 'drop': .004}], times=[(0, 0), (.06, 0), (.24, 1), (.42, 2), (.54, 2), (.72, 3), (.92, 4), (1, 4)], seconds=6.0, base={'fw': .058, 'fo': 5, 'kn': (.1, 0, 1)}, root='high', stepping=True)
+like('Single Arm Kettlebell Military Press to Side', 'Kettlebell Offset Reverse Lunge and Press', 'q g.7 fd.7 co.6 tr.5', keys=[{**R0, 'drop': .004}, {**R0, **LUN}, {**R0, 'drop': .004}, {**R1, 'drop': .004}], times=[(0, 0), (.05, 0), (.22, 1), (.30, 1), (.48, 2), (.62, 3), (.74, 3), (.92, 2), (1, 0)], seconds=7.0, base={'fw': .058, 'fo': 5, 'kn': (.1, 0, 1)}, root='high', stepping=True)
+GL = keys_of('Kettlebell Goblet Lunge')
+like('Kettlebell Goblet Lunge', 'Kettlebell Rotational Lunge', 'q g.7 ob.7 co.5', keys=[GL[0], {**GL[1], 'twist': 32, 'look': 8}, GL[0], {**GL[2], 'twist': -32, 'look': -8}], times=[(0, 0), (.04, 0), (.20, 1), (.30, 1), (.46, 2), (.54, 2), (.70, 3), (.80, 3), (.96, 0), (1, 0)], seconds=7.0)
+SD = keys_of('Kettlebell Sumo Deadlift')
+like('Kettlebell Sumo Deadlift', 'Kettlebell Sumo High Pull', 'tp sd.8 g.7 q.5', keys=[SD[0], SD[1], {'drop': -.01, 'lean': -2, 'h': (-.135, -.12, .10), 'el': (1, .6, -.3), 'sh': (0, .04, 0)}, SD[1]], times=[(0, 0), (.05, 0), (.32, 1), (.48, 2), (.54, 2), (.70, 1), (.95, 0), (1, 0)], seconds=3.6)
+LP = keys_of('Single-Arm Landmine Press')
+like('Single-Arm Landmine Press', 'Landmine Single-Arm Overhead Hold', 'fd sd.6 tr.6 co.6', keys=[LP[1], {**LP[1], 'lean': 13}], times=HOLD, seconds=4.0)
+ZS = keys_of('Zercher Squat')
+like('Zercher Squat', 'Barbell Zercher Hold', 'ub co.8 bi.6 q.3', keys=[ZS[0], {**ZS[0], 'lean': 3}], times=HOLD, seconds=4.0)
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
