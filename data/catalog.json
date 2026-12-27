@@ -36961,5 +36961,133 @@
   "frames": 78,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "banded-figure-4-stretch",
+  "name": "Banded Figure-4 Stretch",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.4
+   },
+   {
+    "name": "Lower Back",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "bench-adductor-stretch",
+  "name": "Bench Adductor Stretch",
+  "muscles": [
+   {
+    "name": "Adductors",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "close-grip-ez-bar-curl-with-band",
+  "name": "Close-Grip EZ-Bar Curl with Band",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1.0
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "on-your-back-quad-stretch",
+  "name": "On-Your-Back Quad Stretch",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.7
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "flat-bench-leg-pull-in",
+  "name": "Flat Bench Leg Pull-In",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.8
+   },
+   {
+    "name": "Obliques",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]
