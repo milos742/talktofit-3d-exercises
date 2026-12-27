@@ -36597,5 +36597,241 @@
   "frames": 180,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "weighted-wall-crunch",
+  "name": "Weighted Wall Crunch",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Obliques",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "ball-pike",
+  "name": "Ball Pike",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.7
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.5
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "one-arm-kettlebell-bottoms-up-press",
+  "name": "One-Arm Kettlebell Bottoms-Up Press",
+  "muscles": [
+   {
+    "name": "Side Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Triceps",
+    "share": 0.6
+   },
+   {
+    "name": "Forearms",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-bottoms-up-hold",
+  "name": "Kettlebell Bottoms-Up Hold",
+  "muscles": [
+   {
+    "name": "Forearms",
+    "share": 1.0
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 150,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-swing-clean",
+  "name": "Kettlebell Swing Clean",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.8
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Traps",
+    "share": 0.5
+   },
+   {
+    "name": "Quads",
+    "share": 0.5
+   },
+   {
+    "name": "Forearms",
+    "share": 0.4
+   },
+   {
+    "name": "Biceps",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 108,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "double-kettlebell-swing-snatch",
+  "name": "Double Kettlebell Swing Snatch",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.8
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.7
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 114,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "double-kettlebell-dead-split-snatch",
+  "name": "Double Kettlebell Dead Split Snatch",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Quads",
+    "share": 0.8
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.7
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.7
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 114,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]

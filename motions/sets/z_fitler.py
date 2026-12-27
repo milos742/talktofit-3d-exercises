@@ -664,6 +664,22 @@ like("Runner's Stretch", 'Low Lunge to Half Split', 'h hf.7 q.4 ca.4', keys=[{**
 PIG = dict(hfR=92, haR=34, hrR=-90, kbR=110, apR=30, hfL=-88, haL=4, kbL=3, apL=80, h=(.24, 0, .18), el=(.7, 0, -1), hy=0)
 ex('Pigeon Stretch', 'g hf.8 ab.5', [PIG, {**PIG, 'lean': 46, 'hfR': 132, 'hfL': -44, 'nod': -14, 'h': (.20, 0, .52)}], 6.0, SLOW, {'hip': (0, .17, 0), 'lean': 4}, root='fix', leg='fk', arm='flat', rig='palm-flat', gear=matf(-1.1, .8), camera=(.8, .25, .7))
 
+# --- RepDB batch 20: wall crunch, ball pike, pilates side work
+def crunch_wall(g):
+    h = g.at('hips', 0); f = g.sole('L', 0, .0, .06); z = f[2] + .04; g.box([0, .80, z + .03], [1.5, 1.6, .06], 0xDDE2E6, .01); g.mat(h[2] - 1.3, z)
+    g.move(0, .32, .32, 0x2A2D31, lambda i: mid(g, i) + V(0, -.01, 0), lambda i: mid(g, i) + V(0, .02, 0))
+floor('Weighted Wall Crunch', 'co ob.3', [dict(bend=0), dict(bend=36, lean=-86, nod=12)], 2.8, REP, {'hf': 180, 'kb': 92, 'ha': 2, 'ap': -2, 'h': (-.14, -.08, .12), 'th': (0, 0, 1), 'el': (1, -.3, 0)}, **{**LEGF, 'arm': 'ik', 'gear': crunch_wall, 'camera': (1, .3, -.5)})
+like('Exercise Ball Pull-In', 'Ball Pike', 'co hf.7 sd.5 fd.4', keys=[B0, {'lean': 132, 'pin': (0, SY, .02), 'hf': 82, 'kb': 4, 'ap': 30, 'nod': -20}])
+like('Single Arm Kettlebell Military Press to Side', 'One-Arm Kettlebell Bottoms-Up Press', 'sd tr.6 fa.6 co.5', prop='kettlebell')
+like('Single Arm Kettlebell Military Press to Side', 'Kettlebell Bottoms-Up Hold', 'fa sd.6 co.5', keys=[R0, {**R0, 'drop': .006}], times=HOLD, seconds=5.0, prop='kettlebell')
+HC = keys_of('Kettlebell Hang Clean')
+like('Kettlebell Hang Clean', 'Kettlebell Swing Clean', keys=[{'drop': .075, 'lean': 66, 'hR': (-.145, -.40, -.46), 'nod': -16}] + HC[1:-1] + [{**HC[-1], 'drop': .03, 'lean': 30, 'hR': (-.10, -.50, -.10)}])
+DC = keys_of('Double Kettlebell Dead Clean'); OVH = {'h': (.02, .62, 0), 'el': (1, -.4, .3), 'th': (-.9, 0, -.45), 'sh': (-.004, .03, 0)}
+HIKE = {'drop': .075, 'lean': 66, 'h': (-.08, -.40, -.46), 'nod': -16}
+like('Double Kettlebell Dead Clean', 'Double Kettlebell Swing Snatch', 'g h.8 sd.7 ub.6 co.5', keys=[HIKE, {'drop': .01, 'lean': 10, 'h': (-.08, -.58, .22)}, {**DC[2], 'h': (0, -.18, .30)}, {**OVH, 'drop': .04, 'lean': 0}, {**OVH, 'drop': .004, 'lean': 0}, {'drop': .0, 'lean': 4, 'h': (0, -.20, .32), 'el': (.7, -.6, -.5)}, {'drop': .01, 'lean': 12, 'h': (-.08, -.58, .22)}, HIKE], prop='kettlebell-rack')
+SPLITC = {'fzL': .34, 'fzR': -.40, 'fpR': 46, 'knL': (.2, 0, 1), 'knR': (.06, -.4, 1), 'drop': .16}
+like('Double Kettlebell Dead Clean', 'Double Kettlebell Dead Split Snatch', 'g q.8 h.7 sd.7 ub.6 co.5', keys=[DC[0], DC[1], {**DC[2], 'h': (0, -.18, .30)}, {**OVH, **SPLITC, 'lean': 0}, {**OVH, **SPLITC, 'lean': 0, 'drop': .15}, {**OVH, 'drop': .004, 'lean': 0}, {**DC[5], 'drop': .01}, DC[0]], prop='kettlebell-rack')
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
