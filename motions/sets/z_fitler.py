@@ -436,6 +436,25 @@ ex('Kneeling Hip Flexor', 'hf q.6 g.4', [dict(hip=(0, .49, .08), lean=-2), dict(
 HEART = dict(h=(-.165, -.30, .24), th=(0, 1, -.2), el=(.8, -.6, 0))
 stand('Garland Pose', 'ad g.6 q.5 lb.4', dict(drop=.40, lean=24, **HEART), dict(drop=.41, lean=26, **HEART, nod=4), {'fw': .10, 'fo': 30, 'kn': (.75, 0, 1)}, arm='ik', rig='palm')
 
+# --- RepDB batch 8: on the side and face down
+from sets.m_core import sidep, UPARM
+from sets.q_mobility import PRO, PRW
+from sets.e_glutes import loop as mini_loop
+SL = {**SIDELIE, 'floor': .019}
+def side(name, m, keys, base, sec=3.0, times=None, **kw): ex(name, m, keys, sec, times, {**SL, **base}, **{**SIDEL2, 'gear': sidemat, 'leg': 'fk', **kw})
+TOPF = {'hfR': 74, 'kbR': 92, 'haR': 0, 'hrR': 0}
+side('Side Lying Hip Adduction', 'ad', [dict(haL=0), dict(haL=-24)], {**TOPF, 'hfL': -2, 'kbL': 4})
+side('Side-Lying Hip Adduction Hold', 'ad co.3', [dict(haL=-22), dict(haL=-24)], {**TOPF, 'hfL': -2, 'kbL': 4}, sec=6.0, times=SLOW)
+side('Side-Lying Hip Abduction Hold', 'ab g.8', [dict(haR=36), dict(haR=38)], {'hfL': 24, 'kbL': 34, 'haL': 0, 'hfR': -4, 'kbR': 5}, sec=6.0, times=SLOW)
+ex('Clamshell Hold', 'ab g.9', [dict(knR=(.92, 0, .45), pside=87), dict(knR=(.95, 0, .42), pside=87)], 6.0, SLOW, {**SIDELIE, 'floor': .019, 'ft': (.05, -.59, .02), 'kn': (0, 0, 1), 'fp': 40}, **{**SIDEL2, 'gear': sidemat}, leg='ikp')
+sidep('Side Plank with Leg Lift', 'ob ab.8 g.6 co.6', [dict(), dict(haR=36, side=-1)], 3.0, REP, base=UPARM)
+sidep('Side Plank Leg Lift Hold', 'ob ab.8 g.6 co.6', [dict(haR=34), dict(haR=36, side=-1)], 6.0, SLOW, base=UPARM)
+SPH = dict(lean=68, hf=-22, bend=-14, nod=-16)
+ex('Sphinx Pose', 'lb co.4 ub.3', [dict(lean=71, hf=-19, bend=-10, nod=-10), SPH], 6.0, SLOW, {**PRO, 'u': (.06, -1, .08), 'el': (0, -.2, -1), 'eb': 88, 'tw': 180}, **{**PRW, 'arm': 'fk', 'af': 'w', 'rig': 'palm'})
+LOC = dict(u=(.14, .22, -1), el=(1, 0, 0), eb=4, tw=0)
+ex('Locust Pose', 'lb g.8 h.5 ub.5', [dict(lean=88, bend=-4, hf=-2, nod=-4), dict(lean=80, bend=-16, hf=-14, nod=-14)], 6.0, SLOW, {**PRO, **LOC, 'kb': 2}, **{**PRW, 'arm': 'fk', 'af': 'w', 'rig': 'grip', 'on': ('pelvis', 'chest', 'thigh')})
+ex('Bow Pose', 'lb q.7 ch.6 g.6', [dict(lean=86, bend=-6, hf=-4, kb=104, nod=-4), dict(lean=74, bend=-22, hf=-22, kb=96, nod=-18)], 6.0, SLOW, {**PRO, 'u': (.16, .45, -1), 'el': (1, 0, 0), 'eb': 6, 'tw': 0, 'ap': 30}, **{**PRW, 'arm': 'fk', 'af': 'w', 'rig': 'grip', 'on': ('pelvis', 'chest', 'thigh')})
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck

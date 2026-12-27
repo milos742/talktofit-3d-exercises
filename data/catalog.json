@@ -33451,5 +33451,253 @@
   "frames": 180,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "side-lying-hip-adduction",
+  "name": "Side Lying Hip Adduction",
+  "muscles": [
+   {
+    "name": "Adductors",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "side-lying-hip-adduction-hold",
+  "name": "Side-Lying Hip Adduction Hold",
+  "muscles": [
+   {
+    "name": "Adductors",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "side-lying-hip-abduction-hold",
+  "name": "Side-Lying Hip Abduction Hold",
+  "muscles": [
+   {
+    "name": "Abductors",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.8
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "clamshell-hold",
+  "name": "Clamshell Hold",
+  "muscles": [
+   {
+    "name": "Abductors",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.9
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "side-plank-with-leg-lift",
+  "name": "Side Plank with Leg Lift",
+  "muscles": [
+   {
+    "name": "Obliques",
+    "share": 1.0
+   },
+   {
+    "name": "Abductors",
+    "share": 0.8
+   },
+   {
+    "name": "Glutes",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "side-plank-leg-lift-hold",
+  "name": "Side Plank Leg Lift Hold",
+  "muscles": [
+   {
+    "name": "Obliques",
+    "share": 1.0
+   },
+   {
+    "name": "Abductors",
+    "share": 0.8
+   },
+   {
+    "name": "Glutes",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "sphinx-pose",
+  "name": "Sphinx Pose",
+  "muscles": [
+   {
+    "name": "Lower Back",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.4
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "locust-pose",
+  "name": "Locust Pose",
+  "muscles": [
+   {
+    "name": "Lower Back",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.8
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.5
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "bow-pose",
+  "name": "Bow Pose",
+  "muscles": [
+   {
+    "name": "Lower Back",
+    "share": 1.0
+   },
+   {
+    "name": "Quads",
+    "share": 0.7
+   },
+   {
+    "name": "Chest",
+    "share": 0.6
+   },
+   {
+    "name": "Glutes",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]
