@@ -27993,5 +27993,63 @@
   "frames": 57,
   "fps": 30,
   "set": "r_cardio"
+ },
+ {
+  "id": "back-lever",
+  "name": "Back Lever",
+  "muscles": [
+   {
+    "name": "Lats",
+    "share": 1.0
+   },
+   {
+    "name": "Chest",
+    "share": 0.7
+   },
+   {
+    "name": "Biceps",
+    "share": 0.7
+   },
+   {
+    "name": "Core",
+    "share": 0.8
+   },
+   {
+    "name": "Lower Back",
+    "share": 0.6
+   },
+   {
+    "name": "Glutes",
+    "share": 0.5
+   },
+   {
+    "name": "Rear Delts",
+    "share": 0.4
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "pike",
+    "label": "Hips bend and the legs drop",
+    "region": "hips"
+   },
+   {
+    "id": "sag",
+    "label": "Hips sag below the line",
+    "region": "hips"
+   },
+   {
+    "id": "knees",
+    "label": "Knees bend",
+    "region": "knees"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]
