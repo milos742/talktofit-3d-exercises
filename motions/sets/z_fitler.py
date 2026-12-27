@@ -369,6 +369,23 @@ stand('Overhead Triceps Stretch', 'tr la.6', dict(uR=(.04, 1, -.06)), dict(uR=(-
 def doorway(g): [g.box([s * .62 * g.S, 1.05, .02], [.10, 2.1, .14], 0xDDE2E6, .01) for s in (-1, 1)]; g.box([0, 2.12, .02], [1.34, .06, .14], 0xDDE2E6, .01)
 stand('Doorway Chest Stretch', 'ch fd.8 bi.3', dict(hip=(0, 0, .02), lean=4), dict(hip=(0, 0, .10), lean=8), {'fw': .07, 'fzR': .12, 'fzL': -.12, 'u': (1, .0, -.12), 'el': (0, 1, -.1), 'eb': 88, 'tw': 90}, gear=doorway)
 
+# --- RepDB batch 5: on the back
+LYA = dict(u=(.30, -1, -.02), el=(1, 0, -.2), eb=8, tw=176); TA = dict(u=(1, -.05, -.02), el=(0, 1, -.1), eb=6, tw=176)
+FLAT = dict(hf=91, kb=4, ap=14, ha=4)
+floor('Corpse Pose', 'co ub.3', [dict(nod=4), dict(nod=5, sh=(0, .004, 0))], 6.0, HOLD, {**FLAT, 'ha': 8, 'ap': 30, 'u': (.45, -1, -.02), 'el': (1, 0, -.2), 'eb': 10, 'tw': 176}, **LEGF)
+floor('Knee-to-Chest Stretch', 'g h.6 lb.5', [dict(hfR=214, kbR=118), dict(hfR=226, kbR=122)], 6.0, SLOW, {**FLAT, 'uR': (.14, -.10, 1), 'elR': (1, 0, -.4), 'ebR': 70, 'twR': 90, 'uL': (.30, -1, -.02), 'elL': (1, 0, -.2), 'ebL': 8, 'twL': 176}, **LEGF)
+floor('Happy Baby Pose', 'g ad.8 lb.5 h.4', [dict(hf=212, kb=92, ha=44), dict(hf=220, kb=94, ha=48)], 6.0, SLOW, {'ap': 4, 'u': (.30, -.25, 1), 'el': (1, 0, .3), 'eb': 18, 'tw': 90}, **LEGF)
+floor('Supine Spinal Twist', 'ob lb.7 g.5 ch.3', [dict(hfR=150, kbR=96, haR=-30, hrR=10), dict(hfR=152, kbR=98, haR=-38, hrR=12)], 6.0, SLOW, {**FLAT, **TA, 'look': -24}, **LEGF)
+floor('Supine Windshield Wipers', 'ob co.8 lb.4', [dict(haR=36, haL=-36), dict(haR=2, haL=2), dict(haR=-36, haL=36), dict(haR=2, haL=2)], 4.4, None, {'hf': 180, 'kb': 92, 'ap': 10, 'ha': 2, **TA}, flow=True, **LEGF)
+floor('Reclined Butterfly', 'ad g.5', [dict(ha=34), dict(ha=38)], 6.0, SLOW, {'hf': 150, 'kb': 122, 'hr': 0, 'ap': 6, **LYA}, **LEGF)
+def legs_wall(g):
+    h, n = g.at('hips'), g.at('neck'); d = 1 if h[2] > n[2] else -1; z = h[2] + d * .17; g.box([0, .80, z + d * .03], [1.5, 1.6, .06], 0xDDE2E6, .01); g.mat(min(n[2], z) - .5, max(n[2], z) + .05)
+floor('Legs-Up-the-Wall Pose', 'h ca.4 lb.3', [dict(hf=180), dict(hf=182)], 6.0, HOLD, {'kb': 3, 'ap': -4, 'ha': 3, **LYA, 'u': (.55, -1, -.02)}, **{**LEGF, 'gear': legs_wall, 'camera': (1, .3, -.5)})
+floor('Fish Pose', 'ch ub.7 ne.6 hf.4', [dict(bend=-18, nod=26, lean=-84), dict(bend=-24, nod=32, lean=-82)], 6.0, SLOW, {**FLAT, 'u': (.18, -1, -.10), 'el': (1, 0, -.2), 'eb': 20, 'tw': 176}, **LEGF)
+floor('Cocoons', 'co hf.7 ob.3', [dict(bend=0, hf=96, kb=6), dict(bend=34, lean=-84, nod=10, hf=212, kb=120, u=(.14, -.2, 1))], 3.2, REP, {**OVER, 'ap': 16, 'ha': 2}, **LEGF)
+floor('Scissor Kick', 'co hf.8 ad.4', [dict(hfL=122, hfR=106, haL=6, haR=6), dict(hfL=110, hfR=118, haL=2, haR=2), dict(hfL=106, hfR=122, haL=6, haR=6), dict(hfL=118, hfR=110, haL=2, haR=2)], 1.8, None, {'kb': 6, 'ap': 20, **TA, 'nod': 10}, flow=True, **LEGF)
+like('Lying Leg Curl', 'Single Leg Lying Leg Curl', 'h ca.35 g.3', keys=[dict(kbR=6, kbL=6), dict(kbR=104, kbL=6)])
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
