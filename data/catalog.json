@@ -36405,5 +36405,197 @@
   "frames": 108,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "ab-roller",
+  "name": "Ab Roller",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Lats",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 114,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "barbell-ab-rollout-on-knees",
+  "name": "Barbell Ab Rollout - On Knees",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Lats",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 114,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "cow-face-pose",
+  "name": "Cow Face Pose",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1.0
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Chest",
+    "share": 0.5
+   },
+   {
+    "name": "Glutes",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "eagle-pose",
+  "name": "Eagle Pose",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.7
+   },
+   {
+    "name": "Adductors",
+    "share": 0.6
+   },
+   {
+    "name": "Rear Delts",
+    "share": 0.5
+   },
+   {
+    "name": "Core",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "low-lunge-to-half-split",
+  "name": "Low Lunge to Half Split",
+  "muscles": [
+   {
+    "name": "Hamstrings",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.7
+   },
+   {
+    "name": "Quads",
+    "share": 0.4
+   },
+   {
+    "name": "Calves",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "pigeon-stretch",
+  "name": "Pigeon Stretch",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.8
+   },
+   {
+    "name": "Abductors",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]

@@ -646,6 +646,24 @@ ex('Band Pull Apart', 'rd ub.9 tp.5', [{**FWDA, 'u': (.10, .12, 1), 'tw': 0}, {*
 copen_k = lambda g: (lambda q: (g.slab([q[0] + .02, q[1] - .055, 0], V(0, 1, 0), (.42, 1.0, .08)), [(g.beam([q[0] + .02, 0, z], [q[0] + .02, q[1] - .12, z], .06), g.box([q[0] + .02, .02, z], [.42, .04, .06])) for z in (-.36, .36)]))(g.at('kneeR'))
 like('Copenhagen Plank', 'Bent-Knee Copenhagen Raises', base={'pin': (.34, .575, 0), 'kbR': 90}, at='kneeR', gear=copen_k)
 
+# --- RepDB batch 19: rollouts, floor mobility, pilates on the side
+def wheel(g): c = lambda i: (g.grip('L', i) + g.grip('R', i)) / 2; g.move(0, .19, .19, 0x2A2D31, lambda i: c(i) + V(-.03, 0, 0), lambda i: c(i) + V(.03, 0, 0)); g.rod(lambda i: c(i) + V(-.14, 0, 0), lambda i: c(i) + V(.14, 0, 0), .014)
+RO_K = dict(root='pin', at='knees', leg='fk', arm='ik', af='c', rig='grip', camera=(1, .2, .55))
+ex('Ab Roller', 'co la.6 tr.4 hf.4', [dict(lean=50, hf=50, kb=88, h=(-.12, -.46, .40)), dict(lean=70, hf=4, kb=24, h=(-.12, .40, .54))], 3.8, REP, {'ha': 3, 'pin': (0, .056, 0), 'nod': -8, 'th': (-1, 0, 0), 'el': (1, -.4, 0), 'ap': 80}, gear=lambda g: (g.mat(-.7, .9), wheel(g)), **RO_K)
+def roll_bar(g):
+    c = lambda i: (g.grip('L', i) + g.grip('R', i)) / 2
+    g.rod(lambda i: c(i) + V(-.75, 0, 0), lambda i: c(i) + V(.75, 0, 0), .014)
+    for s in (-1, 1): g.move(0, .45, .45, 0x2A2D31, lambda i, s=s: c(i) + V(s * .50, 0, 0), lambda i, s=s: c(i) + V(s * .56, 0, 0))
+ex('Barbell Ab Rollout - On Knees', 'co la.6 tr.4 hf.4', [dict(lean=42, hf=42, kb=88, h=(.02, -.40, .26)), dict(lean=62, hf=4, kb=32, h=(.02, .40, .42))], 3.8, REP, {'ha': 3, 'pin': (0, .056, 0), 'nod': -8, 'th': (-1, 0, 0), 'el': (1, -.4, 0), 'ap': 80}, gear=lambda g: (g.mat(-.7, .9), roll_bar(g)), **RO_K)
+COWA = dict(uR=(.04, 1, -.08), elR=(-.3, 0, -1), ebR=150, twR=90, uL=(.25, -1, -.25), elL=(1, 0, .3), ebL=112, twL=90)
+like('Easy Pose', 'Cow Face Pose', 'tr sd.6 ch.5 g.4', each=COWA, arm='fk')
+EAG = dict(drop=.11, lean=14, knR=(.05, 0, 1), hfL=72, kbL=100, haL=-22, hrL=-20, apL=20, u=(-.30, .30, 1), el=(1, 0, 0), eb=104, tw=60)
+ex('Eagle Pose', 'q g.7 ad.6 rd.5 co.4', [EAG, {**EAG, 'drop': .12, 'lean': 16}], 6.0, SLOW, {'fwR': .022, 'foR': 5}, root='balx', legL='fk', lf='w', camera=(.7, .2, 1))
+KHF = keys_of('Kneeling Hip Flexor'); RS = keys_of("Runner's Stretch")
+like("Runner's Stretch", 'Low Lunge to Half Split', 'h hf.7 q.4 ca.4', keys=[{**RS[0], 'lean': 20}, {'hip': (0, .50, -.22), 'lean': 62, 'fzR': .80, 'fzL': -.22, 'fpR': -45, 'knR': (.1, .6, 1), 'nod': -10, 'hL': (-.2, .01, .40), 'hR': (.22, .01, .44)}], seconds=6.0)
+PIG = dict(hfR=92, haR=34, hrR=-90, kbR=110, apR=30, hfL=-88, haL=4, kbL=3, apL=80, h=(.24, 0, .18), el=(.7, 0, -1), hy=0)
+ex('Pigeon Stretch', 'g hf.8 ab.5', [PIG, {**PIG, 'lean': 46, 'hfR': 132, 'hfL': -44, 'nod': -14, 'h': (.20, 0, .52)}], 6.0, SLOW, {'hip': (0, .17, 0), 'lean': 4}, root='fix', leg='fk', arm='flat', rig='palm-flat', gear=matf(-1.1, .8), camera=(.8, .25, .7))
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
