@@ -702,6 +702,17 @@ like('Banded Hamstring Stretch', 'On-Your-Back Quad Stretch', 'q hf.7', keys=[{'
 def bench_back(g): h = g.at('hips', 0); g.box([0, (h[1] - .12) / 2, h[2] - .45], [.30, h[1] - .12, 1.1], BENCH_C, .02)
 ex('Flat Bench Leg Pull-In', 'co hf.8 ob.3', [dict(hf=48, kb=4, lean=-42), dict(hf=124, kb=116, lean=-38, bend=10)], 3.0, REP, {'hip': (0, .545, 0), 'ha': 2, 'ap': 30, 'h': (-.05, -.42, -.22), 'th': (0, 1, 0), 'el': (.6, .3, -1), 'nod': 6}, root='fix', leg='fk', arm='ik', rig='grip', gear=bench_back, camera=(1, .22, .5))
 
+# --- RepDB batch 23: bridge press, side throw, rope climb
+FPK = keys_of('Kettlebell Floor Press')
+like('Kettlebell Floor Press', 'One Arm Kettlebell Floor Glute Bridge Press', 'g ch.8 tr.6 h.5 co.4', keys=[{'hL': FPK[1]['h'], 'hR': (.34, -.14, .05), 'el': FPK[1]['el']}, {'hL': FPK[0]['h'], 'hR': (.34, -.14, .05), 'el': FPK[0]['el']}], base={'hip': (0, .33, -.4), 'lean': -112, 'fz': .30, 'nod': 16}, held='L')
+like('Medicine Ball Throw', 'Medicine Ball Side Throw', 'ob co.8 g.6 sd.4', keys=[{'h': (-.06, -.30, .30), 'twist': 50, 'pturn': 14, 'drop': .07, 'lean': 8}, {'h': (-.06, -.32, .30), 'twist': 56, 'pturn': 16, 'drop': .08, 'lean': 8}, {'h': (-.05, -.04, .58), 'twist': -26, 'pturn': -10, 'drop': .03, 'lean': 4}, {'h': (-.05, -.02, .58), 'twist': -30, 'pturn': -12, 'drop': .03, 'lean': 4}, {'h': (-.05, -.10, .50), 'twist': -10, 'drop': .03, 'lean': 4}, {'h': (-.06, -.30, .30), 'twist': 50, 'pturn': 14, 'drop': .07, 'lean': 8}], base={'fzR': .0, 'fzL': .0, 'fw': .16, 'fpL': 0, 'fo': 12})
+def climb_rope(g): z = (g.grip('L', 0)[2] + g.grip('R', 0)[2]) / 2; g.beam([0, 0, z], [0, 4.2, z], .035, color=0xC2A574); g.box([0, 4.25, z], [.5, .1, .3], 0x8A9298, .01)
+RC = lambda a, b: {'hL': (-.165, a, .32), 'hR': (-.165, b, .32)}
+RCL = {'hf': 62, 'kb': 84, 'haL': 2, 'haR': 10, 'ap': 30, 'hfR': 50, 'kbR': 100}
+ex('Rope Climb', 'la bi.9 fa.9 ub.7 co.6', [{**RC(.62, .30), 'hip': (0, 1.80, 0), 'lean': 3}, {**RC(.30, .62), 'hip': (0, 1.80, 0), 'lean': 3, 'hfL': 50, 'kbL': 100, 'hfR': 62, 'kbR': 84}], 2.4, REP, {**RCL, 'th': (0, 0, 1), 'el': (.4, -.3, -1), 'nod': 0}, root='fix', leg='fk', arm='ik', rig='grip', gear=climb_rope, camera=(1, .1, .8))
+from sets.r_cardio import sled as rsled
+srow('Sled Row', 'ub la.9 rd.7 bi.6 q.4 co.4', (.0, -.30, .58), (.06, -.34, .14), (0, 1, 0), (.4, -.6, -1), rsled(1.8, strap=True), base=dict(lean=24, drop=.12, fw=.13, fo=14, kn=(.4, 0, 1), nod=-6), hand='w')
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
