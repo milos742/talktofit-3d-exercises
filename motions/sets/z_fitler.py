@@ -571,6 +571,19 @@ like('Leg Swings (Front to Back)', 'Lateral Leg Swing', 'ab ad.8 g.5', keys=[dic
 def sandbag(g): c = lambda i: g.at('neck', i) * .45 + g.at('waist', i) * .55 + V(0, 0, .24); g.move(0, .32, .32, 0x6B5B45, lambda i: c(i) + V(-.25, 0, 0), lambda i: c(i) + V(.25, 0, 0))
 carry('Sandbag Carry', 'co fa.6 ub.6 q.4 g.4', {'u': (.30, -.55, .75), 'el': (1, -.2, 0), 'eb': 100, 'tw': 90}, sec=.7, rig='grip', gear=sandbag)
 
+# --- RepDB batch 14: variants of machine, bar and dumbbell exercises
+like('Machine Leg Extension', 'Single-Leg Leg Extension', 'q', keys=[{'kbR': 92, 'kbL': 92, 'ap': -5}, {'kbL': 8, 'kbR': 92, 'ap': -12}])
+like('Dumbbell Preacher Curl', 'One Arm Dumbbell Preacher Curl', 'bi fa.4', keys=[{'ebR': 14, 'ebL': 40}, {'ebR': 122, 'ebL': 40}], held='R')
+like('Barbell Incline Bench Press', 'Close-Grip Incline Bench Press', 'tr ch.8 fd.7', base={'gw': .13}, each={'el': (.45, -.85, -.35)})
+like('Machine Hack Squat', 'Hack Squat Calf Raise', 'ca', keys=[{'hip': (0, .98, -.06), 'fp': -16}, {'hip': (0, 1.06, -.075), 'fp': 22}], seconds=2.4)
+CSR = keys_of('Chest-Supported Dumbbell Row')[0]
+like('Chest-Supported Dumbbell Row', 'Chest Supported Dumbbell Shrug', 'tp ub.5 fa.4', keys=[{**CSR, 'sh': (0, -.012, 0)}, {**CSR, 'sh': (0, .052, -.01)}], seconds=2.4)
+like('Barbell Behind The Back 30 Degree Shrug', 'Barbell Shrug Behind The Back', 'tp fa.4', base={'lean': 4})
+UPR, DNR = dict(hL=(.0, -.06, .42), hR=(.0, -.06, .42), drop=.05, lean=10), dict(hL=(.0, -.56, .40), hR=(.0, -.56, .40), drop=.15, lean=34)
+like('Battle Ropes', 'Battle Rope Double Slam', 'sd fd.8 co.6 la.5 q.4', keys=[UPR, DNR], times=(.05, .40, .55, .95), seconds=1.1, flow=False)
+PDK = keys_of('Wide-Grip Lat Pulldown')
+like('Wide-Grip Lat Pulldown', 'Wide-Grip Pulldown Behind The Neck', 'la ub.9 rd.6 bi.5 tp.3', keys=[PDK[0], {**PDK[1], 'bar': (.03, -.10), 'lean': 6, 'nod': 24}])
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
