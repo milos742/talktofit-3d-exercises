@@ -28419,5 +28419,153 @@
   "frames": 90,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "exercise-ball-pull-in",
+  "name": "Exercise Ball Pull-In",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.7
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "cable-reverse-crunch",
+  "name": "Cable Reverse Crunch",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "standing-rope-crunch",
+  "name": "Standing Rope Crunch",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Obliques",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "exercise-ball-crunch",
+  "name": "Exercise Ball Crunch",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Obliques",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "crunch-legs-on-exercise-ball",
+  "name": "Crunch - Legs On Exercise Ball",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Obliques",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "oblique-crunches-on-the-floor",
+  "name": "Oblique Crunches - On The Floor",
+  "muscles": [
+   {
+    "name": "Obliques",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]

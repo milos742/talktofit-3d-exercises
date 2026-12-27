@@ -55,6 +55,39 @@ floor('Oblique Crunches', 'ob co.7', [dict(bend=0), dict(bend=28, twist=-22, lea
 X4 = dict(hfR=64, kbR=100, haR=30, hrR=58, apR=10)
 floor('Elbow to Knee', 'ob co.8 hf.3', [dict(bend=0), dict(bend=34, twist=-30, lean=-82, nod=12)], 3.0, REP, {**CFEET, **HEAD, **X4}, legR='fk')
 
+# --- on a ball, with a cable, standing crunch
+from sets.p_straps import hands_floor, BODYL, SY
+from sets.m_core import ROPEHEAD
+from sets.e_glutes import SIDE as SIDEL, sidemat
+def ball_at(f, d=.56):
+    """A swiss ball under the point f(i) (only its floor position follows)."""
+    return lambda g: g.move(2, d, d, BLUE, lambda i: V(f(g, i)[0], 0, f(g, i)[2]), lambda i: V(f(g, i)[0], d, f(g, i)[2]))
+shins = lambda g, i: (g.at('kneeL', i) + g.at('kneeR', i) + 3 * (g.at('ankleL', i) + g.at('ankleR', i))) / 8
+FB_ = .58; al = np.degrees(np.arcsin((SY - FB_ - .02) / BODYL)); B0 = dict(lean=90 - al, pin=(0, SY, 0), hf=0, kb=4, ap=34); BT = dict(lean=114, pin=(0, SY, .04), hf=96, kb=84, ap=20, bend=10, nod=-14)
+def rolling(d=.56):
+    """A swiss ball that rolls under the shins: in every pose it moves along the floor until it just touches them."""
+    r = d / 2
+    def at(g, i):
+        if (i, d) in at.c: return at.c[i, d]
+        k, a = (g.at('kneeL', i) + g.at('kneeR', i)) / 2, (g.at('ankleL', i) + g.at('ankleR', i)) / 2
+        q = np.array([k + (a - k) * t for t in np.linspace(0, 1.25, 26)]); best = None
+        for z in np.linspace(k[2] + (a[2] - k[2]) * .3, a[2] + np.sign(a[2] - k[2]) * .12, 121):
+            m = np.linalg.norm(q - V(k[0], r, z), axis=1).min() - (r + .045)
+            if best is None or abs(m) < abs(best[0]): best = (m, z)
+        at.c[i, d] = V(k[0], 0, best[1] if best else a[2]); return at.c[i, d]
+    at.c = {}; return ball_at(at, d)
+hands_floor('Exercise Ball Pull-In', 'co hf.7 fd.4', [B0, BT], gear=rolling())
+def cable_feet(g):
+    g.mat(-1.5, .25); p = g.tower(1.05, .30, back=1); c = [g.cuff(k) for k in 'LR']; g.cable(p, lambda i: (c[0](i) + c[1](i)) / 2)
+like('Reverse Crunch', 'Cable Reverse Crunch', 'co hf.5', gear=cable_feet)
+def behind_rope(g): p = g.tower(-.40, 2.05, back=-1); g.cable(p, g.rope(p, .27))
+ex('Standing Rope Crunch', 'co ob.3', [dict(lean=4, bend=2), dict(lean=24, bend=52, nod=16, drop=.03)], 3.0, REP, {'fw': .09, 'fo': 10, 'kn': (.2, 0, 1), **ROPEHEAD, 'u': (.30, .30, .70), 'el': (.6, -1, .1), 'eb': 140}, af='c', rig='grip', gear=behind_rope, camera=(1, .24, .7))
+waist = lambda g, i: g.at('waist', 0) + V(0, 0, 0)
+ex('Exercise Ball Crunch', 'co ob.3', [dict(lean=-78, bend=-12, nod=6), dict(lean=-70, bend=30, nod=14)], 2.8, REP, {'hip': (0, .62, 0), 'fw': .10, 'fo': 10, 'fz': .52, 'kn': (.2, 1, .4), **HEAD}, root='fix', af='c', gear=ball_at(lambda g, i: g.at('waist', 0) * V(1, 0, 1) + V(0, 0, -.06), .62), camera=(1, .24, .5))
+calves = lambda g, i: (g.at('ankleL', 0) + g.at('ankleR', 0) + g.at('kneeL', 0) + g.at('kneeR', 0)) / 4
+floor('Crunch - Legs On Exercise Ball', 'co ob.3', [dict(bend=0), dict(bend=40, lean=-86, nod=12)], 2.8, REP, {'hf': 172, 'kb': 96, 'ha': 1, 'ap': 10, **HEAD}, gear=lambda g: (g.mat(-1.5, .25), ball_at(calves, calves(g, 0)[1] - .055)(g)), **LEGF)
+ex('Oblique Crunches - On The Floor', 'ob co.6', [dict(side=0), dict(side=-24, nod=-6)], 3.0, REP, {**SIDELIE, 'floor': .019, 'hf': 30, 'kb': 50, 'ha': 0, 'hdR': (.120, .142, .0), 'elR': (1, -.25, .5)}, **{**SIDEL, 'gear': sidemat}, leg='fk')
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
