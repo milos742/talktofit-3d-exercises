@@ -34319,5 +34319,531 @@
   "frames": 72,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "behind-the-neck-pull-up",
+  "name": "Behind-the-Neck Pull-Up",
+  "muscles": [
+   {
+    "name": "Lats",
+    "share": 1.0
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.9
+   },
+   {
+    "name": "Rear Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Biceps",
+    "share": 0.5
+   },
+   {
+    "name": "Traps",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 102,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "hanging-tuck-hold",
+  "name": "Hanging Tuck Hold",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.8
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   },
+   {
+    "name": "Lats",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "hanging-l-sit",
+  "name": "Hanging L-Sit",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.9
+   },
+   {
+    "name": "Quads",
+    "share": 0.5
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "front-lever",
+  "name": "Front Lever",
+  "muscles": [
+   {
+    "name": "Lats",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.9
+   },
+   {
+    "name": "Chest",
+    "share": 0.5
+   },
+   {
+    "name": "Lower Back",
+    "share": 0.4
+   },
+   {
+    "name": "Glutes",
+    "share": 0.4
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "pike",
+    "label": "Hips bend and the legs drop",
+    "region": "hips"
+   },
+   {
+    "id": "sag",
+    "label": "Hips sag below the line",
+    "region": "hips"
+   },
+   {
+    "id": "knees",
+    "label": "Knees bend",
+    "region": "knees"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "triceps-dip-hold-on-bench",
+  "name": "Triceps Dip Hold on Bench",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1.0
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Chest",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "reverse-plank",
+  "name": "Reverse Plank",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.7
+   },
+   {
+    "name": "Triceps",
+    "share": 0.5
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   },
+   {
+    "name": "Rear Delts",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "reverse-plank-dips",
+  "name": "Reverse Plank Dips",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.6
+   },
+   {
+    "name": "Rear Delts",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "reverse-tabletop-hold",
+  "name": "Reverse Tabletop Hold",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   },
+   {
+    "name": "Rear Delts",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "reverse-tabletop-hip-pulses",
+  "name": "Reverse Tabletop Hip Pulses",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 60,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "crab-dips",
+  "name": "Crab Dips",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1.0
+   },
+   {
+    "name": "Rear Delts",
+    "share": 0.5
+   },
+   {
+    "name": "Glutes",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 78,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "handstand-hold",
+  "name": "Handstand Hold",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Triceps",
+    "share": 0.7
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Traps",
+    "share": 0.5
+   },
+   {
+    "name": "Core",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "handstand-push-ups",
+  "name": "Handstand Push-Ups",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Triceps",
+    "share": 0.8
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Traps",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 102,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "crow-pose",
+  "name": "Crow Pose",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.8
+   },
+   {
+    "name": "Triceps",
+    "share": 0.6
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "planche",
+  "name": "Planche",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.9
+   },
+   {
+    "name": "Chest",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "planche-lean",
+  "name": "Planche Lean",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Chest",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.5
+   },
+   {
+    "name": "Core",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "pseudo-planche-push-ups",
+  "name": "Pseudo Planche Push Ups",
+  "muscles": [
+   {
+    "name": "Chest",
+    "share": 1.0
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.8
+   },
+   {
+    "name": "Triceps",
+    "share": 0.7
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]

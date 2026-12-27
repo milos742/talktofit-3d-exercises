@@ -516,6 +516,33 @@ thrust('Banded Hip Thrust', 'g h.4 ab.5', ACROSS, gear=lambda g: g.loop('thigh',
 knl('Banded Kneeling Hip Thrust', 'g h.4', dict(hf=58, kb=150, lean=24, ap=70), dict(hf=0, kb=92, lean=-2, ap=66), {'u': (.15, -1, .10), 'el': (.4, 0, -1), 'eb': 12, 'tw': 80}, sec=2.6, times=REP, gear=lambda g: (matf(-.8, .6)(g), band_to(lambda g: lambda i: g.at('hips', i) + V(0, -.02, -.10), (0, .45, -.95))(g)))
 ex('Banded Seated Hip Abduction', 'ab g.8', [dict(kn=(.2, .4, 1)), dict(kn=(1, .25, .55))], 2.4, REP, {**SEATB, 'h': (.20, -.40, .05), 'hy': 0}, root='fix', rig='palm', gear=lambda g: (bench_seat(g), g.loop('thigh', .84, .05)), camera=(.6, .25, 1))
 
+# --- RepDB batch 11: hangs, levers and dips
+from sets.l_pulls import pullup, HOLDK, PM, LOW as PLOW, UPP as PUPP
+pullup('Behind-the-Neck Pull-Up', 'la ub.9 rd.6 bi.5 tp.3', gw=.24, el=(1, -.5, -.25), top=dict(bar=(.12, -.10), lean=6, nod=26), low=dict(nod=10))
+pullup('Hanging Tuck Hold', 'co hf.8 fa.5 la.3', keys=HOLDK, sec=4.0, times=HOLD, base=dict(hf=104, kb=124, ha=2, ap=26))
+pullup('Hanging L-Sit', 'co hf.9 q.5 fa.5', keys=HOLDK, sec=4.0, times=HOLD, base=dict(hf=90, kb=4, ha=1, ap=26))
+lever('Front Lever', 'la co.9 ch.5 lb.4 g.4 tr.4', [dict(lean=-90, bar=(.20, .57)), dict(lean=-89, bar=(.21, .57))], {'nod': 6})
+like('Bench Dips', 'Triceps Dip Hold on Bench', 'tr fd.6 ch.4', keys=[{'hip': (0, .30, .195), 'lean': 2}, {'hip': (0, .31, .195), 'lean': 2}], times=HOLD, seconds=4.0)
+
+REV = {'h': (.22, .0, 0), 'th': (-1, 0, 0), 'el': (.25, .2, -1), 'fw': .06, 'fo': 4, 'kn': (.05, 1, .2), 'nod': 4}
+REVK = dict(root='fix', arm='flat', rig='palm-flat', gear=matf(-.5, 1.4), camera=(1, .22, .5))
+PLK = {**REV, 'hy': 180, 'h': (.22, 0, -.24), 'fz': 1.02, 'fp': -50}; TAB = {**REV, 'hy': 180, 'h': (.22, 0, -.15), 'fz': .58, 'fp': 0}
+ex('Reverse Plank', 'g h.7 tr.5 co.5 rd.4', [dict(hip=(0, .44, .20), lean=-70), dict(hip=(0, .45, .20), lean=-71, nod=8)], 4.0, HOLD, PLK, **REVK)
+ex('Reverse Plank Dips', 'tr g.6 rd.5', [dict(hip=(0, .44, .20), lean=-70), dict(hip=(0, .31, .23), lean=-64)], 2.8, REP, PLK, **REVK)
+ex('Reverse Tabletop Hold', 'g h.6 tr.4 rd.4', [dict(hip=(0, .50, .32), lean=-86), dict(hip=(0, .51, .32), lean=-87, nod=8)], 4.0, HOLD, TAB, **REVK)
+ex('Reverse Tabletop Hip Pulses', 'g h.6 tr.3', [dict(hip=(0, .32, .26), lean=-62), dict(hip=(0, .50, .32), lean=-86)], 2.0, REP, TAB, **REVK)
+ex('Crab Dips', 'tr rd.5 g.4', [dict(hip=(0, .50, .32), lean=-86), dict(hip=(0, .38, .36), lean=-78)], 2.6, REP, TAB, **REVK)
+
+INV = dict(root='fix', arm='flat', rig='palm-flat', leg='fk', gear=matf(-.6, .6), camera=(1, .2, .6))
+HS = {'h': (.20, 0, 0), 'hy': 10, 'hf': 0, 'kb': 3, 'ha': 2, 'ap': 30, 'nod': 20}
+ex('Handstand Hold', 'fd tr.7 sd.6 tp.5 co.6', [dict(hip=(0, 1.22, 0), lean=180), dict(hip=(0, 1.22, .01), lean=179, bend=2)], 4.0, HOLD, HS, **INV)
+def wall_back(g): g.box([0, 1.2, g.at('hips', 0)[2] - .30], [1.6, 2.4, .06], 0xDDE2E6, .01); matf(-.6, .6)(g)
+ex('Handstand Push-Ups', 'fd tr.8 sd.6 tp.5', [dict(hip=(0, 1.22, 0), lean=180), dict(hip=(0, .96, .04), lean=174, nod=26)], 3.4, LOWER, {**HS, 'h': (.26, 0, .04), 'hf': -6}, **{**INV, 'gear': wall_back})
+ex('Crow Pose', 'fd co.8 tr.6 fa.5', [dict(hip=(0, .58, -.10), lean=118), dict(hip=(0, .62, -.08), lean=124, nod=-4)], 4.0, HOLD, {'h': (.20, 0, .10), 'hy': 10, 'hf': 128, 'kb': 142, 'ha': 22, 'hr': 0, 'ap': 40, 'nod': -10}, **INV)
+ex('Planche', 'fd co.9 ch.6 tr.6', [dict(hip=(0, .46, -.32), lean=96), dict(hip=(0, .47, -.32), lean=95)], 4.0, HOLD, {'h': (.24, 0, -.06), 'hy': 20, 'hf': 2, 'kb': 3, 'ha': 1, 'ap': 40, 'nod': -12}, **INV)
+pushup('Planche Lean', 'fd ch.6 tr.5 co.6', fz=-.22, keys=lambda k: [k[0], {**k[0], 'bend': 1}], times=HOLD, sec=4.0, hand=dict(hy=20))
+pushup('Pseudo Planche Push Ups', 'ch fd.8 tr.7 co.5', fz=-.20, hand=dict(hy=30), el=(.2, .1, -1))
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
