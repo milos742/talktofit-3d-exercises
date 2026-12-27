@@ -679,6 +679,17 @@ HIKE = {'drop': .075, 'lean': 66, 'h': (-.08, -.40, -.46), 'nod': -16}
 like('Double Kettlebell Dead Clean', 'Double Kettlebell Swing Snatch', 'g h.8 sd.7 ub.6 co.5', keys=[HIKE, {'drop': .01, 'lean': 10, 'h': (-.08, -.58, .22)}, {**DC[2], 'h': (0, -.18, .30)}, {**OVH, 'drop': .04, 'lean': 0}, {**OVH, 'drop': .004, 'lean': 0}, {'drop': .0, 'lean': 4, 'h': (0, -.20, .32), 'el': (.7, -.6, -.5)}, {'drop': .01, 'lean': 12, 'h': (-.08, -.58, .22)}, HIKE], prop='kettlebell-rack')
 SPLITC = {'fzL': .34, 'fzR': -.40, 'fpR': 46, 'knL': (.2, 0, 1), 'knR': (.06, -.4, 1), 'drop': .16}
 like('Double Kettlebell Dead Clean', 'Double Kettlebell Dead Split Snatch', 'g q.8 h.7 sd.7 ub.6 co.5', keys=[DC[0], DC[1], {**DC[2], 'h': (0, -.18, .30)}, {**OVH, **SPLITC, 'lean': 0}, {**OVH, **SPLITC, 'lean': 0, 'drop': .15}, {**OVH, 'drop': .004, 'lean': 0}, {**DC[5], 'drop': .01}, DC[0]], prop='kettlebell-rack')
+from sets.r_cardio import run
+HFA = lambda k, o: {f'hf{k}': -6, f'kb{k}': 128, f'ap{k}': 40, f'hf{o}': 2, f'kb{o}': 4, f'ap{o}': 6, f'u{k}': (.20, -1, .55), f'u{o}': (.20, -1, -.45), f'eb{k}': 90, f'eb{o}': 90, 'drop': -.016}
+HFM = {'hfL': 2, 'kbL': 6, 'apL': 8, 'hfR': 2, 'kbR': 6, 'apR': 8, 'uL': (.20, -1, .05), 'uR': (.20, -1, .05), 'ebL': 90, 'ebR': 90, 'drop': -.016}
+ex('Heel Flicks', 'h q.6 ca.8 g.4', [HFA('R', 'L'), HFM, HFA('L', 'R'), HFM], 1.1, [0, .25, .5, .75], {'el': (.35, 0, -1), 'tw': 78, 'lean': 2}, flow=True, leg='fk', root='high', rig='palm', camera=(.7, .2, 1))
+def side_band(g):
+    a = g.at('ankleL', 0); x = float(np.sign(a[0]) or 1) * .95; anchor(g, (x, 0, a[2]), .16); g.stretch(lambda i: g.at('ankleL', i) + V(0, .02, 0), lambda i: V(x, .10, a[2]), .03)
+like('Band Hip Abduction', 'Band Hip Adductions', 'ad hf.3 co.3', keys=[{'haL': 14, 'side': 0}, {'haL': -16, 'hfL': 10, 'side': 4, 'pside': 3}], gear=side_band)
+PSB = {'uL': (0, -1, 0), 'elL': (0, 0, -1), 'ebL': 4, 'twL': 180, 'ha': 0, 'hf': 0, 'kb': 3, 'ap': 8, 'pin': (.62, .098, 0)}
+ex('Pilates Side Bend', 'ob co.9 sd.6 ab.5', [{'pside': 58, 'side': -1, 'uR': (.30, -1, .35), 'elR': (1, 0, -.2), 'ebR': 8, 'twR': 90}, {'pside': 61, 'side': -12, 'uR': (-.35, 1, .02), 'elR': (1, 0, -.2), 'ebR': 8, 'twR': 90}], 4.0, SLOW, PSB, root='pin', at='ankleL', leg='fk', camera=(.25, .22, 1), gear=sidemat)
+PKS = {'pside': 34, 'hfL': 0, 'kbL': 92, 'apL': 60, 'haL': 0, 'haR': 52, 'kbR': 3, 'apR': 30, 'pin': (0, .056, 0), 'uL': (0, -1, 0), 'elL': (0, 0, -1), 'ebL': 4, 'twL': 180, 'hdR': (.12, .142, .0), 'elR': (1, -.25, .5)}
+ex('Pilates Kneeling Side Kick', 'g ab.8 ob.6 co.6 hf.4', [{'hfR': 44}, {'hfR': -22}], 2.6, REP, PKS, root='pin', at='kneeL', leg='fk', armR='ik', camera=(.25, .22, 1), gear=sidemat)
 
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
