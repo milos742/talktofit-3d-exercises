@@ -455,6 +455,34 @@ LOC = dict(u=(.14, .22, -1), el=(1, 0, 0), eb=4, tw=0)
 ex('Locust Pose', 'lb g.8 h.5 ub.5', [dict(lean=88, bend=-4, hf=-2, nod=-4), dict(lean=80, bend=-16, hf=-14, nod=-14)], 6.0, SLOW, {**PRO, **LOC, 'kb': 2}, **{**PRW, 'arm': 'fk', 'af': 'w', 'rig': 'grip', 'on': ('pelvis', 'chest', 'thigh')})
 ex('Bow Pose', 'lb q.7 ch.6 g.6', [dict(lean=86, bend=-6, hf=-4, kb=104, nod=-4), dict(lean=74, bend=-22, hf=-22, kb=96, nod=-18)], 6.0, SLOW, {**PRO, 'u': (.16, .45, -1), 'el': (1, 0, 0), 'eb': 6, 'tw': 0, 'ap': 30}, **{**PRW, 'arm': 'fk', 'af': 'w', 'rig': 'grip', 'on': ('pelvis', 'chest', 'thigh')})
 
+# --- RepDB batch 9: stretches on a bench
+from sets.b_lunge import BULG, rear, ON as LON
+from sets.i_raise import SEATB, bench_seat
+BENCH_C = 0x3A4048
+def bench_at(joint, h=.44, d=.36, w=1.1, dz=0.):
+    """A flat bench under a joint of the first pose (hands, feet)."""
+    return lambda g: g.box([0, h / 2, g.at(joint, 0)[2] + dz], [w, h, d], BENCH_C, .02)
+def bench_side(h=.44, x=-.62, w=.36, d=.5): return lambda g: g.box([x * g.S, h / 2, 0], [w, h, d], BENCH_C, .02)
+ex('Bench Bulgarian Split Stretch', 'hf q.7 g.4', [dict(drop=.16, lean=4), dict(drop=.24, lean=0, hip=(0, 0, .02))], 6.0, SLOW, {**LON, 'fw': .066, **BULG, **HIPS}, root='high', gear=rear, camera=(1, .2, .7))
+ex('Bench Couch Stretch', 'hf q.9', [dict(drop=.34, lean=6), dict(drop=.36, lean=-2, bend=-4)], 6.0, SLOW, {**LON, 'fw': .066, **BULG, 'fzL': -.50, **HIPS}, root='high', gear=rear, camera=(1, .2, .7))
+def bench_under(joint, d=.36, w=1.1, dz=0., drop=.075):
+    """A bench whose top is just under a joint of the first pose."""
+    return lambda g: (lambda p: g.box([0, (p[1] - drop) / 2, p[2] + dz], [w, p[1] - drop, d], BENCH_C, .02))(g.at(joint, 0))
+one('Bench Hamstring Stretch', 'h ca.5 lb.4', dict(hfL=56, kbL=3, apL=-6, lean=14), dict(hfL=56, kbL=2, apL=-16, lean=34, nod=-10), {'u': (.12, -1, .45), 'el': (.4, 0, -1), 'eb': 10, 'tw': 80}, gear=bench_under('ankleL', dz=.02))
+stand('Bench Calf Stretch', 'ca', dict(lean=3), dict(lean=4, sh=(0, .004, 0)), {'fw': .07, 'fy': .25, 'fp': -26, 'drop': -.24, **HIPS}, gear=lambda g: g.box([0, .125 * g.S, .10 * g.S], [1.1, .25 * g.S, .20 * g.S], BENCH_C, .02))
+stand('Bench Ankle Stretch', 'ca ti.4 q.3', dict(lean=14, drop=.04), dict(lean=20, drop=.07, hip=(0, 0, .06)), {'fw': .07, 'fzR': .32, 'fyR': .25, 'fpR': 0, 'knR': (.05, 0, 1), 'knL': (.12, 0, 1), **HIPS}, gear=lambda g: g.box([0, .125 * g.S, .40 * g.S], [1.1, .25 * g.S, .34], BENCH_C, .02))
+from sets.q_mobility import FOURS
+HB = {'el': (0, 1, 0), 'eb': 6, 'tw': 180}
+def on_bench(dz=.02): return lambda g: (lambda e: g.box([0, (e[1] - .06) / 2, e[2] + dz], [1.1, e[1] - .06, .30], BENCH_C, .02))(g.at('wristR', 0))
+fours('Bench Chest Stretch', 'ch la.6 fd.5', dict(hf=20, kb=110, lean=100, bend=-4, nod=-14), dict(hf=24, kb=114, lean=108, bend=-12, nod=-22), {'u': (.16, .12, 1), **HB}, arm='fk', rig='palm', gear=on_bench())
+fours("Bench Child's Pose", 'la lb.6 ub.5', dict(hf=48, kb=138, lean=100, nod=-18), dict(hf=54, kb=144, lean=104, nod=-24), {'u': (.16, .22, 1), **HB}, arm='fk', rig='palm', gear=on_bench())
+fours('Bench Lat Stretch', 'la ub.6 tr.3', dict(hf=24, kb=114, lean=98, nod=-16), dict(hf=30, kb=120, lean=106, nod=-24), {'u': (.16, .10, 1), 'el': (0, 1, 0), 'eb': 6, 'tw': 180}, arm='fk', rig='palm', gear=lambda g: (lambda e: g.box([0, (e[1] - .06) / 2, e[2] + .02], [1.1, e[1] - .06, .30], BENCH_C, .02))(g.at('wristR', 0)))
+
+F4 = {**SEATB, 'hfR': 100, 'haR': 30, 'hrR': 85, 'kbR': 100, 'apR': 10, 'arR': 0, 'h': (.0, -.46, .40), 'th': (0, 1, 0), 'el': (.8, -.4, 0)}
+ex('Bench Figure-4 Glute Stretch', 'g ab.6 lb.3', [dict(lean=6, nod=-4), dict(lean=28, nod=-12)], 6.0, SLOW, F4, root='fix', legR='fk', arm='ik', rig='palm', gear=bench_seat, camera=(.8, .2, 1))
+from sets.m_core import LEGF
+floor('Bench Hollow Hold', 'co hf.6', [dict(hf=106, lean=-88, bend=22), dict(hf=108, lean=-87, bend=23)], 6.0, SLOW, {'kb': 4, 'ha': 1, 'ap': 28, 'nod': 8, 'u': (.10, 1, .24), 'el': (1, 0, .2), 'eb': 8, 'tw': 90, 'floor': .44}, gear=lambda g: g.box([0, .21, g.at('hips', 0)[2] + .20], [.30, .42, 1.15], BENCH_C, .02), **LEGF)
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
