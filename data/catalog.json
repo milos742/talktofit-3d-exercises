@@ -29911,5 +29911,913 @@
   "frames": 132,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "ez-bar-curl",
+  "name": "EZ-Bar Curl",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1.0
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "close-grip-ez-bar-curl",
+  "name": "Close-Grip EZ Bar Curl",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1.0
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "standing-dumbbell-reverse-curl",
+  "name": "Standing Dumbbell Reverse Curl",
+  "muscles": [
+   {
+    "name": "Forearms",
+    "share": 1.0
+   },
+   {
+    "name": "Biceps",
+    "share": 0.7
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 102,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "one-arm-kettlebell-bicep-curl",
+  "name": "One Arm Kettlebell Bicep Curl",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1.0
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-curl-iso-hold",
+  "name": "Kettlebell Curl Iso Hold",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1.0
+   },
+   {
+    "name": "Forearms",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "standing-barbell-calf-raise",
+  "name": "Standing Barbell Calf Raise",
+  "muscles": [
+   {
+    "name": "Calves",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "standing-dumbbell-calf-raise",
+  "name": "Standing Dumbbell Calf Raise",
+  "muscles": [
+   {
+    "name": "Calves",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "bodyweight-calf-raise",
+  "name": "Bodyweight Calf Raise",
+  "muscles": [
+   {
+    "name": "Calves",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "calf-raise-hold",
+  "name": "Calf Raise Hold",
+  "muscles": [
+   {
+    "name": "Calves",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "split-squats",
+  "name": "Split Squats",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.9
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.45
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   },
+   {
+    "name": "Calves",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 114,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "split-squat-with-dumbbells",
+  "name": "Split Squat with Dumbbells",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.9
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.45
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   },
+   {
+    "name": "Calves",
+    "share": 0.3
+   },
+   {
+    "name": "Forearms",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 114,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "sumo-squat",
+  "name": "Sumo Squat",
+  "muscles": [
+   {
+    "name": "Adductors",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.9
+   },
+   {
+    "name": "Quads",
+    "share": 0.85
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "heel-elevated-squat",
+  "name": "Heel-Elevated Squat",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.6
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "overhead-squat",
+  "name": "Overhead Squat",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.8
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.7
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.5
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 132,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "smith-machine-upright-row",
+  "name": "Smith Machine Upright Row",
+  "muscles": [
+   {
+    "name": "Side Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Traps",
+    "share": 0.9
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.5
+   },
+   {
+    "name": "Biceps",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "smith-machine-good-morning",
+  "name": "Smith Machine Good Morning",
+  "muscles": [
+   {
+    "name": "Hamstrings",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.8
+   },
+   {
+    "name": "Lower Back",
+    "share": 0.8
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "smith-machine-hip-thrust",
+  "name": "Smith Machine Hip Thrust",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.7
+   },
+   {
+    "name": "Quads",
+    "share": 0.3
+   },
+   {
+    "name": "Core",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 102,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "smith-machine-reverse-lunge",
+  "name": "Smith Machine Reverse Lunge",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.9
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.45
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   },
+   {
+    "name": "Calves",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 168,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "smith-machine-split-squat",
+  "name": "Smith Machine Split Squat",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.9
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.45
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   },
+   {
+    "name": "Calves",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 114,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-goblet-lunge",
+  "name": "Kettlebell Goblet Lunge",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.9
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.45
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   },
+   {
+    "name": "Calves",
+    "share": 0.3
+   },
+   {
+    "name": "Core",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 168,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-reverse-lunge",
+  "name": "Kettlebell Reverse Lunge",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.9
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.45
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   },
+   {
+    "name": "Calves",
+    "share": 0.3
+   },
+   {
+    "name": "Forearms",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 168,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "close-grip-pull-ups",
+  "name": "Close-Grip Pull-Ups",
+  "muscles": [
+   {
+    "name": "Lats",
+    "share": 1.0
+   },
+   {
+    "name": "Biceps",
+    "share": 0.6
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.8
+   },
+   {
+    "name": "Rear Delts",
+    "share": 0.4
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 102,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "flexed-arm-hang",
+  "name": "Flexed Arm Hang",
+  "muscles": [
+   {
+    "name": "Lats",
+    "share": 1.0
+   },
+   {
+    "name": "Biceps",
+    "share": 0.8
+   },
+   {
+    "name": "Forearms",
+    "share": 0.7
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "dumbbell-overhead-carry",
+  "name": "Dumbbell Overhead Carry",
+  "muscles": [
+   {
+    "name": "Side Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.8
+   },
+   {
+    "name": "Traps",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   },
+   {
+    "name": "Obliques",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "double-dumbbell-overhead-carry",
+  "name": "Double Dumbbell Overhead Carry",
+  "muscles": [
+   {
+    "name": "Side Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.8
+   },
+   {
+    "name": "Traps",
+    "share": 0.7
+   },
+   {
+    "name": "Triceps",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-overhead-carry",
+  "name": "Kettlebell Overhead Carry",
+  "muscles": [
+   {
+    "name": "Side Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.8
+   },
+   {
+    "name": "Traps",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   },
+   {
+    "name": "Obliques",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "double-kettlebell-overhead-carry",
+  "name": "Double Kettlebell Overhead Carry",
+  "muscles": [
+   {
+    "name": "Side Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.8
+   },
+   {
+    "name": "Traps",
+    "share": 0.7
+   },
+   {
+    "name": "Triceps",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "standing-dumbbell-triceps-extension",
+  "name": "Standing Dumbbell Triceps Extension",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-overhead-triceps-extension",
+  "name": "Kettlebell Overhead Triceps Extension",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "ez-bar-overhead-tricep-extension",
+  "name": "EZ-Bar Overhead Tricep Extension",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "barbell-overhead-extension",
+  "name": "Barbell Overhead Extension",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]

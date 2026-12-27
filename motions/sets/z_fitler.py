@@ -251,6 +251,49 @@ def flip_tyre(D=1.0, T=.30):
 TF = dict(fw=.13, fo=16, kn=(.4, 0, 1), th=(0, 1, .3), el=(.6, -.8, -.2))
 ex('Tire Flip', 'g q.9 h.8 lb.7 ch.5 tr.5 sd.5 ca.4', [dict(drop=.30, lean=58, nod=-16, h=(.20, -.62, .34)), dict(drop=.16, lean=40, nod=-10, h=(.20, -.42, .38)), dict(drop=.06, lean=22, hip=(0, 0, .34), fzR=.40, h=(.20, -.10, .46)), dict(drop=.03, lean=26, hip=(0, 0, .50), fzR=.80, fzL=.40, h=(.18, .12, .62), el=(.3, -.5, -1))], 4.4, [0, .24, .42, .62], {**TF}, flow=True, arm='ik', root='bal', rig='palm', gear=flip_tyre(), camera=(1, .16, .6))
 
+# --- RepDB exercises, batch 1: variants of upstream helpers
+from sets.j_arms import curl, c as cu, U as CU, BI, over, OEB
+from sets.e_glutes import calf
+from sets.b_lunge import split, M as LM, DB as LDB, GOB as LGOB
+from sets.d_hinge import carry, CM as CCM, thrust, on_hips
+from sets.l_pulls import pullup, HOLDK
+from sets.k_rows import KN
+def keys_of(name): return [dict(k) for k in next(e for e in ALL if e['name'] == name)['spec']['keys']]
+def with_(name, extra):
+    old = next(e for e in ALL if e['name'] == name)['gear']; return lambda g: (old(g) if old else 0, extra(g))
+like('Barbell Curl', 'EZ-Bar Curl', prop='ez')
+like('Close-Grip Barbell Curl', 'Close-Grip EZ Bar Curl', prop='ez')
+like('Dumbbell Curl', 'Standing Dumbbell Reverse Curl', 'fa bi.7', each=dict(tw=176))
+like('Dumbbell Standing Single Arm Curl', 'One Arm Kettlebell Bicep Curl', prop='kettlebell')
+K_ = keys_of('Kettlebell Curl'); like('Kettlebell Curl', 'Kettlebell Curl Iso Hold', 'bi fa.6', keys=[{**K_[1], 'eb': 88}, {**K_[1], 'eb': 90}], times=HOLD, seconds=4.0)
+calf('Standing Barbell Calf Raise', base=back_bar(), prop='bar', arm='bar', barf='back')
+calf('Standing Dumbbell Calf Raise', base=HANG, prop='dumbbell', held='LR')
+calf('Bodyweight Calf Raise', base=HIPS)
+C_ = keys_of('Bodyweight Calf Raise'); like('Bodyweight Calf Raise', 'Calf Raise Hold', keys=[C_[1], {**C_[1], 'drop': C_[1].get('drop', 0)}], times=HOLD, seconds=4.0)
+split('Split Squats', LM, HIPS)
+split('Split Squat with Dumbbells', LM + ' fa.3', HANG, **LDB)
+like('Dumbbell Sumo Squat', 'Sumo Squat', 'ad g.9 q.85 h.4', base=dict(h=None, th=None, **CHEST), prop=None, arm='fk')
+like('Heel Elevated Dumbbell Front Squat', 'Heel-Elevated Squat', 'q g.6 ad.4', base=dict(**CHEST), prop=None, held=None, arm='fk')
+like('Dumbbell Overhead Squat', 'Overhead Squat', 'q g.8 sd.7 co.5 ub.5 ad.4', each=dict(u=(.62, 1, -.04)), base=dict(el=(1, 0, -.2), tw=178), prop='bar', held=None)
+like('Barbell Upright Row', 'Smith Machine Upright Row', gear=smith)
+like('Good Mornings', 'Smith Machine Good Morning', gear=smith)
+like('Barbell Hip Thrust', 'Smith Machine Hip Thrust', gear=with_('Barbell Hip Thrust', smith))
+like('Barbell Reverse Lunge', 'Smith Machine Reverse Lunge', gear=smith)
+like('Barbell Split Squat', 'Smith Machine Split Squat', gear=smith)
+like('Dumbbell Goblet Forward Lunge', 'Kettlebell Goblet Lunge', prop='goblet-kettlebell')
+like('Dumbbell Reverse Lunge', 'Kettlebell Reverse Lunge', prop='kettlebell')
+pullup('Close-Grip Pull-Ups', 'la bi.6 ub.8 rd.4 fa.5', gw=.10, el=(.4, -1, -.2))
+P_ = keys_of('Pull Ups'); like('Pull Ups', 'Flexed Arm Hang', 'la bi.8 fa.7 ub.6', keys=[P_[1], P_[1]], times=HOLD, seconds=4.0)
+OHC = dict(u=(.14, 1, .02), el=(1, 0, -.2), eb=6, tw=90)
+carry('Dumbbell Overhead Carry', 'sd co.8 tp.6 tr.4 ob.5', {}, base={**{k + 'L': v for k, v in OHC.items()}, **{k + 'R': v for k, v in HANG.items()}}, prop='dumbbell', held='L', rig='overhead')
+carry('Double Dumbbell Overhead Carry', 'sd co.8 tp.7 tr.5', OHC, prop='dumbbell', held='LR', rig='overhead')
+carry('Kettlebell Overhead Carry', 'sd co.8 tp.6 tr.4 ob.5', {}, base={**{k + 'L': v for k, v in OHC.items()}, **{k + 'R': v for k, v in HANG.items()}}, prop='kettlebell', held='L', rig='overhead')
+carry('Double Kettlebell Overhead Carry', 'sd co.8 tp.7 tr.5', OHC, prop='kettlebell', held='LR', rig='overhead')
+over('Standing Dumbbell Triceps Extension', None, base={'lean': 0, 'u': (.06, 1, .02), 'el': (.12, .3, -1)}, keys=[dict(eb=124), dict(eb=8)], prop='goblet-dumbbell', root='bal')
+over('Kettlebell Overhead Triceps Extension', None, base={'lean': 0, 'u': (.06, 1, .02), 'el': (.12, .3, -1)}, keys=[dict(eb=124), dict(eb=8)], prop='goblet-kettlebell', root='bal')
+over('EZ-Bar Overhead Tricep Extension', None, base={'lean': 0, 'u': (.10, 1, .02), 'el': (.12, .3, -1), 'tw': 178}, keys=[dict(eb=124), dict(eb=8)], prop='ez', root='bal')
+over('Barbell Overhead Extension', None, base={'lean': 0, 'u': (.10, 1, .02), 'el': (.12, .3, -1), 'tw': 178}, keys=[dict(eb=124), dict(eb=8)], prop='bar-light', root='bal')
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
