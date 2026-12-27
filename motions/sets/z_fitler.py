@@ -147,6 +147,45 @@ from sets.i_raise import SEATB
 ex('Spinal Stretch', 'lb ob.8 ub.5', [dict(twist=0), dict(twist=38, look=14), dict(twist=30, lean=40, nod=-10), dict(twist=0)], 7.2, [(0, 0), (.06, 0), (.26, 1), (.40, 1), (.62, 2), (.78, 2), (.96, 3), (1, 3)], {**SEATB, 'lean': 1, **HEAD}, **SW_)
 ex('Seated Glute', 'g ab.5 lb.3', [dict(lean=4), dict(lean=34, nod=-10)], 6.0, SLOW, {**SEATB, **TH, 'hfR': 100, 'kbR': 98, 'haR': 34, 'hrR': 56, 'apR': 10}, legR='fk', **SW_)
 
+# --- foam rolling (SMR): the roller stays on the floor and the body rolls over it
+FOAM = .15
+def foam(z, x=0., w=.46, mat=(-1.0, .9)):
+    def g_(g): g.fix(0, FOAM, FOAM, 0x3F5870, [x - w / 2, FOAM / 2, z * g.S], [x + w / 2, FOAM / 2, z * g.S]); g.mat(*mat)
+    return g_
+ROLLT = [(0, 0), (.06, 0), (.46, 1), (.54, 1), (.94, 0), (1, 0)]
+BEHIND = dict(hL=(-.20, .0, -.30), hR=(.20, .0, -.30), th=(0, 1, -.3), el=(.6, -1, -.3))
+SMR = dict(root='fix', leg='fk', lf='w', arm='ik', hand='w', rig='palm', camera=(1, .2, .55))
+ex('Hamstring-SMR', 'h', [dict(hip=(0, .25, .24), hL=(-.20, 0, .0), hR=(.20, 0, .0)), dict(hip=(0, .25, -.08), hL=(-.20, 0, -.32), hR=(.20, 0, -.32))], 5.0, ROLLT, {'lean': -30, 'hf': 88, 'kb': 4, 'ap': 20, 'ha': 3, 'nod': 6, **BEHIND}, gear=foam(.42), **SMR)
+ex('Calves-SMR', 'ca', [dict(hip=(0, .25, -.02), hL=(-.20, 0, -.26), hR=(.20, 0, -.26)), dict(hip=(0, .25, .18), hL=(-.20, 0, -.06), hR=(.20, 0, -.06))], 5.0, ROLLT, {'lean': -30, 'hf': 87, 'kb': 3, 'ap': 22, 'ha': 3, 'hfL': 74, 'nod': 6, **BEHIND}, gear=foam(.62), **SMR)
+
+FORE = lambda z: dict(hL=(-.13, .02, z), hR=(.13, .02, z))
+ex('Quadriceps-SMR', 'q', [dict(hip=(0, .25, .20), **FORE(.86)), dict(hip=(0, .25, -.04), **FORE(.62))], 5.0, ROLLT, {'lean': 76, 'hf': -86, 'kb': 6, 'ap': 30, 'ha': 3, 'nod': -14, 'th': (0, 1, 0), 'el': (.2, -1, -.4)}, gear=foam(-.20), **SMR)
+
+from sets.m_core import SP, SPK, sidep
+from sets.q_mobility import CROOK
+def foamx(x, w=.46):
+    def g_(g): g.fix(0, FOAM, FOAM, 0x3F5870, [x * g.S, FOAM / 2, -w / 2], [x * g.S, FOAM / 2, w / 2]); g.box([-.05, .006, .10], [1.75, .012, .75], BLUE, .005)
+    return g_
+sidep('Iliotibial Tract-SMR', 'ab', [dict(pin=(.62, .15, 0)), dict(pin=(.36, .15, 0))], 5.0, ROLLT, base=dict(pside=82, **HIPS, **{k: v for k, v in HIPS.items() if False}), gear=foamx(-.20))
+sidep('Latissimus Dorsi-SMR', 'la', [dict(pin=(.62, .10, 0)), dict(pin=(.52, .10, 0))], 5.0, ROLLT, base=dict(pside=86, uL=(1, -.12, .05), elL=(1, -.1, 0), ebL=10, twL=90, uR=(.30, -1, .30), elR=(1, 0, -.5), ebR=40, twR=90), gear=foamx(-.78))
+ex('Lower Back-SMR', 'lb', [dict(hip=(0, .17, .02), lean=-58), dict(hip=(0, .17, -.06), lean=-64)], 5.0, ROLLT, {**CROOK, 'hf': 142, 'kb': 104, **CHEST, 'nod': 12}, root='fix', leg='fk', lf='w', af='c', gear=foam(-.17), camera=(1, .2, .5))
+
+# --- floor stretches
+from sets.q_mobility import LYB, LYW
+from sets.e_glutes import SIDE as SIDEL2, sidemat
+ex('Lying Glute', 'g ab.5', [dict(hfR=178, kbR=88, hrR=82, haR=4), dict(hfR=188, kbR=90, hrR=88, haR=6)], 6.0, SLOW, {**LYB}, **{**LYW, 'legR': 'fk'})
+LONG = dict(hip=(0, .105, 0), lean=12, hf=90, kb=3, ap=-6, ha=4, nod=-6)
+def belt(g): g.stretch(lambda i: g.grip('L', i), lambda i: g.sole('R', i, .01, .10), .02); g.stretch(lambda i: g.grip('R', i), lambda i: g.sole('R', i, .01, .10), .02); g.mat(-.75, 1.1)
+ex('Seated Hamstring and Calf Stretch', 'h ca.8 lb.3', [dict(lean=10, apR=-6, hL=(-.12, .40, .62), hR=(.04, .40, .62)), dict(lean=24, nod=-12, apR=-20, hL=(-.10, .36, .58), hR=(.06, .36, .58))], 6.0, SLOW, {**LONG, 'th': (0, 1, 0), 'el': (.8, -.6, 0)}, root='fix', leg='fk', lf='w', arm='ik', hand='w', rig='grip', gear=belt, camera=(1, .22, .55))
+ex('Side Lying Groin Stretch', 'ad h.6 g.3', [dict(hfR=96, kbR=96, haR=38), dict(hfR=104, kbR=92, haR=50)], 6.0, SLOW, {**SIDELIE, 'floor': .019, 'hfL': 62, 'kbL': 92, 'haL': 0, 'uR': (.30, -.45, .85), 'elR': (.2, -1, .3), 'ebR': 30, 'twR': 90}, **{**SIDEL2, 'gear': sidemat}, leg='fk')
+ex("Runner's Stretch", 'hf h.7 g.4 ca.3', [dict(hip=(0, .50, .06), lean=40), dict(hip=(0, .47, .13), lean=44, nod=-6)], 6.0, SLOW, {**HK, 'fzR': .52, 'fzL': -.50, 'hL': (-.20, .01, .52), 'hR': (.22, .01, .56), 'th': (0, 1, .1), 'el': (.6, -.4, -.6)}, root='fix', arm='ik', hand='w', rig='palm-flat', gear=HKM, camera=(1, .2, .5))
+
+# --- throws and kettlebell
+from sets.n_power import thrown, BH
+seq('Overhead Slam', 'la co.9 tr.6 sd.5 g.5 h.4', [(0, dict(drop=.01, lean=2, h=(-.055, -.10, .36))), (.18, dict(drop=-.012, lean=-6, fp=12, h=(-.05, .62, .08))), (.30, dict(drop=.10, lean=46, nod=-16, h=(-.055, -.38, .44))), (.40, dict(drop=.13, lean=52, nod=-18, h=(-.055, -.44, .40))), (.66, dict(drop=.15, lean=50, nod=-18, h=(-.055, -.46, .40))), (.84, dict(drop=.03, lean=10, h=(-.055, -.12, .38)))], 2.6, dict(fw=.105, fo=14, kn=(.3, 0, 1), **BH), arm='ik', root='bal', fast=True, gear=thrown((.33, .64), lambda g: V(0, .17, .62)), camera=(1, .16, .7))
+KH = lambda **m: {k.replace('h', 'hR', 1) if k == 'h' else k: v for k, v in m.items()}
+seq('Kettlebell Hang Clean', 'g h.8 fd.6 tp.5 q.5 fa.4 bi.3', [(0, dict(drop=.06, lean=50, hR=(-.06, -.52, -.22), nod=-14)), (.16, dict(drop=.01, lean=8, hR=(-.02, -.58, .20))), (.26, dict(drop=.0, lean=-2, hR=(.0, -.28, .28), elR=(.7, -.6, -.5))), (.36, dict(drop=.025, lean=0, hR=KR['h'], elR=KR['el'], thR=KR['th'])), (.56, dict(drop=.004, hR=KR['h'], elR=KR['el'], thR=KR['th'])), (.72, dict(drop=.0, lean=-2, hR=(.0, -.28, .28), elR=(.7, -.6, -.5))), (.86, dict(drop=.02, lean=14, hR=(-.02, -.56, .22)))], 3.6, {**KS, 'uL': (.55, -1, .05), 'elL': (.3, 0, -1), 'ebL': 14, 'twL': 72}, arm='ik', armL='fk', root='bal', prop='kettlebell-rack', held='R', load=.2, fast=True)
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
