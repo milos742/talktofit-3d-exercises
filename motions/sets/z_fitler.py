@@ -404,6 +404,38 @@ ex('Pilates Spine Stretch Forward', 'lb h.6 co.4', [dict(lean=-4, bend=0, nod=0)
 ex('Pilates Saw', 'ob h.6 lb.5', [dict(twist=0, lean=-2), dict(twist=-44, lean=30, bend=12, nod=8), dict(twist=0, lean=-2), dict(twist=44, lean=30, bend=12, nod=8)], 6.0, None, {**SITF, 'fw': .1, 'ft': (.30, -.02, .80), 'kn': (.1, 1, 0), **TARM}, flow=True, **{**FLO, 'arm': 'fk', 'camera': (.7, .3, 1)})
 ex('Pilates Spine Twist', 'ob co.6 lb.4', [dict(twist=-46, look=-12), dict(twist=0), dict(twist=46, look=12), dict(twist=0)], 5.0, None, {**SITF, 'lean': -2, 'fw': .1, 'ft': (.08, -.02, .88), 'kn': (.1, 1, 0), **TARM}, flow=True, **{**FLO, 'arm': 'fk', 'camera': (.7, .3, 1)})
 
+# --- RepDB batch 7: on all fours and kneeling
+from sets.q_mobility import QW, QB, HK, HKM, HIPS
+def fours(name, m, a, b, base={}, sec=6.0, times=SLOW, **kw): ex(name, m, [a, b], sec, times, {**QB, **base}, **{**QW, 'camera': (.8, .25, .7), **kw})
+fours("Child's Pose", 'lb la.6 g.4', dict(hf=62, kb=156, lean=100, nod=-14, h=(.16, 0, .84)), dict(hf=66, kb=158, lean=101, nod=-16, h=(.16, 0, .88)), {'ha': 6})
+fours('Puppy Pose', 'la ch.6 ub.5', dict(hf=2, kb=96, lean=118, bend=-8, nod=-30, h=(.16, 0, .96)), dict(hf=4, kb=98, lean=124, bend=-12, nod=-34, h=(.16, 0, 1.00)))
+fours('Kneeling Wrist Stretch', 'fa', dict(lean=90, hy=180), dict(lean=90, hip=(0, .490, -.06), hy=180), {'h': (.17, 0, .44)})
+
+DOG = dict(lean=130, hf=96, kb=3, ap=12, nod=-20)
+def dog(name, m, keys, times=SLOW, sec=6.0, at=None, **kw):
+    pushup(name, m, keys=lambda k: keys(k[0]), times=times, sec=sec, **kw)
+    if at: ALL[-1]['spec']['modes']['at'] = at
+dog('Downward-Facing Dog', 'h ca.7 fd.6 la.5', lambda p: [DOG, {**DOG, 'lean': 133, 'hf': 99, 'nod': -24}])
+dog('Downward Dog to Plank', 'co fd.7 h.5 tr.4', lambda p: [DOG, p], times=REP, sec=4.0)
+
+UPDOG = dict(lean=42, hf=-40, kb=2, ap=72, bend=-12, nod=-4)
+dog('Downward Dog to Upward Dog', 'lb ch.6 h.6 fd.6 tr.4', lambda p: [DOG, UPDOG], times=REP, sec=5.0)
+dog('Three-Legged Downward Dog', 'h g.7 fd.6 ca.5', lambda p: [DOG, {**DOG, 'hfR': -4, 'kbR': 4, 'apR': 40}], at='tipL')
+dog('Downward Dog Knee Tuck', 'co hf.7 fd.6 h.4', lambda p: [{**DOG, 'hfR': -4, 'kbR': 4, 'apR': 40}, {**p, 'lean': p['lean'] - 6, 'hfR': 126, 'kbR': 138, 'apR': 30}], times=REP, sec=4.0, at='tipL')
+dog('Downward Dog to Knee Drive', 'co hf.7 fd.6 q.4', lambda p: [DOG, {**p, 'lean': p['lean'] - 6, 'hfR': 124, 'kbR': 136, 'apR': 30, 'nod': -16}], times=REP, sec=4.0, at='tipL')
+dog('Downward Dog Pedal', 'ca h.7 fd.4', lambda p: [{**DOG, 'kbR': 30, 'apR': 40}, {**DOG, 'kbL': 30, 'apL': 40}], times=[0, .5], flow=True, sec=3.0)
+from sets.m_core import eplank, ep
+eplank('Dolphin Pose', 'fd h.7 la.5 co.4', [{**ep(0), 'lean': 134, 'hf': 70, 'ap': 8, 'nod': -16}, {**ep(0), 'lean': 136, 'hf': 72, 'ap': 10, 'nod': -18}], sec=6.0, times=SLOW)
+
+from sets.k_rows import KN, KNEEL
+def knl(name, m, a, b, base={}, sec=6.0, times=SLOW, **kw): ex(name, m, [a, b], sec, times, {**KN, **base}, **{**KNEEL, 'gear': matf(-.8, .6), 'camera': (.8, .2, .8), **kw})
+THIGHS = dict(u=(.14, -1, .30), el=(.4, 0, -1), eb=46, tw=80)
+knl('Hero Pose', 'q ti.6 co.3', dict(hf=64, kb=154, lean=0, ap=70), dict(hf=64, kb=154, lean=-1, ap=70, sh=(0, .005, 0)), {**THIGHS, 'ha': 1})
+knl('Camel Pose', 'hf ch.8 q.6 lb.5', dict(lean=-20, bend=-10, hf=-26, kb=90, nod=-10, hL=(.13, .30, -.30), hR=(-.13, .30, -.30)), dict(lean=-44, bend=-24, hf=-54, kb=80, nod=-30, hL=(.13, .17, -.44), hR=(-.13, .17, -.44)), {'ap': 66}, arm='ik', hand='w', rig='palm')
+ex('Kneeling Hip Flexor', 'hf q.6 g.4', [dict(hip=(0, .49, .08), lean=-2), dict(hip=(0, .47, .14), lean=-5)], 6.0, SLOW, {**HK, **HIPS}, root='fix', rig='palm', gear=HKM, camera=(1, .22, .6))
+HEART = dict(h=(-.165, -.30, .24), th=(0, 1, -.2), el=(.8, -.6, 0))
+stand('Garland Pose', 'ad g.6 q.5 lb.4', dict(drop=.40, lean=24, **HEART), dict(drop=.41, lean=26, **HEART, nod=4), {'fw': .10, 'fo': 30, 'kn': (.75, 0, 1)}, arm='ik', rig='palm')
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
