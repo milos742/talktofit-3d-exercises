@@ -41,7 +41,7 @@ like('Seated Calf Raise', 'Dumbbell Seated One-Leg Calf Raise', 'ca', keys=[dict
 
 # --- crunches on the floor
 from sets.m_core import floor, FEET as CFEET, OVER, SIDEARM, LEGF, matf
-from gear import BLUE, DARK, FRAME, STEEL
+from gear import BLUE, DARK, FRAME, STEEL, PAD, RUBBER, WOOD, BAND
 ARMSUP = dict(u=(.06, 1, .10), el=(1, 0, .2), eb=8, tw=100)
 floor('Crunch - Hands Overhead', 'co ob.3', [dict(bend=0), dict(bend=36, lean=-86, nod=10)], 2.8, REP, {**CFEET, **ARMSUP})
 TUCK = dict(hf=176, kb=92, ha=1, ap=12)
@@ -87,6 +87,21 @@ ex('Exercise Ball Crunch', 'co ob.3', [dict(lean=-78, bend=-12, nod=6), dict(lea
 calves = lambda g, i: (g.at('ankleL', 0) + g.at('ankleR', 0) + g.at('kneeL', 0) + g.at('kneeR', 0)) / 4
 floor('Crunch - Legs On Exercise Ball', 'co ob.3', [dict(bend=0), dict(bend=40, lean=-86, nod=12)], 2.8, REP, {'hf': 172, 'kb': 96, 'ha': 1, 'ap': 10, **HEAD}, gear=lambda g: (g.mat(-1.5, .25), ball_at(calves, calves(g, 0)[1] - .055)(g)), **LEGF)
 ex('Oblique Crunches - On The Floor', 'ob co.6', [dict(side=0), dict(side=-24, nod=-6)], 3.0, REP, {**SIDELIE, 'floor': .019, 'hf': 30, 'kb': 50, 'ha': 0, 'hdR': (.120, .142, .0), 'elR': (1, -.25, .5)}, **{**SIDEL, 'gear': sidemat}, leg='fk')
+
+# --- arms on cables
+from sets.j_arms import pre, preacher, over, BK, OEB
+from sets.k_rows import KN, KNEEL, ropeh, FP
+from sets.h_press import SPLIT
+def cable_preacher(g): preacher(g); g.bar(); p = g.tower(g.at('elbowL')[2] + .75, .22, back=1); g.cable(p, lambda i: g.mid(i))
+pre('Cable Preacher Curl', prop=None, gear=cable_preacher)
+def high_pair(g):
+    for s, k in SIDES_: p = g.side_tower(s * .95, 1.95, 0); g.cable(p, g.d_handle(k, p))
+ex('High Cable Curls', 'bi fa.4 sd.3', [dict(eb=12), dict(eb=122)], 3.2, REP, {**SW, 'u': (1, .06, .0), 'el': (0, -1, -.12), 'tw': 4}, rig='grip', gear=high_pair, camera=(.3, .2, 1))
+ex('Kneeling High Pulley Row', 'la ub.8 rd.5 bi.5', [dict(h=(-.09, .48, .42), th=(0, 1, -.05), el=(.9, -.6, 0)), dict(h=(-.13, .08, .16), th=(.1, .4, -1), el=(1, -.4, -.4))], 3.2, REP, {**KN, 'lean': 4}, arm='ik', rig='grip', gear=lambda g: (g.mat(-.65, .30), ptower(2.30, ropeh, .80)(g)), camera=(1, .24, .7), **KNEEL)
+def kneel_bench(g):
+    p = g.tower(g.at('hips')[2] - .80, 1.90); g.bar(); g.cable(p, lambda i: g.mid(i)); g.mat(-.65, .30)
+    m = (g.at('elbowL') + g.at('elbowR') + g.at('shoulderL') + g.at('shoulderR')) / 4; g.box([0, m[1] - .11, m[2] + .02], [.95, .08, .30], PAD, .02); [g.beam([s * .38, 0, m[2] + .02], [s * .38, m[1] - .15, m[2] + .02], .05) for s in (-1, 1)]
+ex('Kneeling Cable Triceps Extension', 'tr', [dict(eb=118), dict(eb=10)], 3.2, REP, {**KN, 'lean': 64, 'hf': 34, 'u': (.04, 1, .22), 'el': (.12, .4, 1), 'tw': 172, 'nod': -10}, af='c', rig='overhead', gear=kneel_bench, camera=(1, .24, .5), **KNEEL)
 
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
