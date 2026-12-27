@@ -307,7 +307,9 @@ pushup('Incline Plank Hold', 'co fd.5 tr.3 g.3', hy=.44, gear=bench_x(.44), keys
 pushup('Bench Decline Plank Hold', 'co fd.6 tr.3 g.3', fy=.42, arm=.492, gear=feet_bench(.42), keys=PH, times=HOLD, sec=4.0)
 pushup('Single-Arm Plank', 'co ob.8 fd.6 g.4', wide=.16, base=dict(ha=9), armL='fk', hand=dict(uL=(.08, .12, 1), elL=(1, 0, .2), ebL=6, twL=90), keys=PH, times=HOLD, sec=4.0)
 pushup('Plank Knee Tuck', 'co hf.7 fd.5 q.3', keys=lambda k: [k[0], {**k[0], 'hfR': 56, 'kbR': 108}, k[0], {**k[0], 'hfL': 56, 'kbL': 108}], times=[0, .25, .5, .75], flow=True, sec=3.2)
+for _k in (1, 3): _p = ALL[-1]['spec']['base']['pin']; ALL[-1]['spec']['keys'][_k]['pin'] = (_p[0], _p[1] + 0.072, _p[2])
 pushup('Spiderman Push-Up', 'ch tr.7 fd.7 ob.6 hf.5', keys=lambda k: [k[0], {**k[1], 'hfR': 58, 'kbR': 100, 'haR': 66, 'hrR': 10}, k[0], {**k[1], 'hfL': 58, 'kbL': 100, 'haL': 66, 'hrL': 10}], times=[0, .25, .5, .75], flow=True, sec=4.4)
+for _k in (1, 3): _p = ALL[-1]['spec']['base']['pin']; ALL[-1]['spec']['keys'][_k]['pin'] = (_p[0], _p[1] + 0.146, _p[2])
 
 # --- RepDB batch 3: kettlebell, dumbbell and barbell power moves
 from sets.n_power import JM, RACK as JRACK, DIPJ, DRIVE, OH as JOH
@@ -421,9 +423,10 @@ dog('Downward Dog to Plank', 'co fd.7 h.5 tr.4', lambda p: [DOG, p], times=REP, 
 UPDOG = dict(lean=42, hf=-40, kb=2, ap=72, bend=-12, nod=-4)
 dog('Downward Dog to Upward Dog', 'lb ch.6 h.6 fd.6 tr.4', lambda p: [DOG, UPDOG], times=REP, sec=5.0)
 dog('Three-Legged Downward Dog', 'h g.7 fd.6 ca.5', lambda p: [DOG, {**DOG, 'hfR': -4, 'kbR': 4, 'apR': 40}], at='tipL')
-dog('Downward Dog Knee Tuck', 'co hf.7 fd.6 h.4', lambda p: [{**DOG, 'hfR': -4, 'kbR': 4, 'apR': 40}, {**p, 'lean': p['lean'] - 6, 'hfR': 126, 'kbR': 138, 'apR': 30}], times=REP, sec=4.0, at='tipL')
-dog('Downward Dog to Knee Drive', 'co hf.7 fd.6 q.4', lambda p: [DOG, {**p, 'lean': p['lean'] - 6, 'hfR': 124, 'kbR': 136, 'apR': 30, 'nod': -16}], times=REP, sec=4.0, at='tipL')
-dog('Downward Dog Pedal', 'ca h.7 fd.4', lambda p: [{**DOG, 'kbR': 30, 'apR': 40}, {**DOG, 'kbL': 30, 'apL': 40}], times=[0, .5], flow=True, sec=3.0)
+dog('Downward Dog Knee Tuck', 'co hf.7 fd.6 h.4', lambda p: [{**DOG, 'hfR': -4, 'kbR': 4, 'apR': 40}, {**p, 'lean': p['lean'] - 6, 'hfR': 110, 'kbR': 150, 'apR': 30}], times=REP, sec=4.0, at='tipL')
+dog('Downward Dog to Knee Drive', 'co hf.7 fd.6 q.4', lambda p: [DOG, {**p, 'lean': p['lean'] - 6, 'hfR': 110, 'kbR': 150, 'apR': 30, 'nod': -16}], times=REP, sec=4.0, at='tipL')
+dog('Downward Dog Pedal', 'ca h.7 fd.4', lambda p: [{**DOG, 'kbR': 30, 'apR': 40, 'hfR': 114}, dict(DOG), {**DOG, 'kbL': 30, 'apL': 40, 'hfL': 114}, dict(DOG)], times=[0, .25, .5, .75], flow=True, sec=3.0)
+for _k in (0, 2): _p = ALL[-1]['spec']['base']['pin']; ALL[-1]['spec']['keys'][_k]['pin'] = (_p[0], _p[1] + .0, _p[2])
 from sets.m_core import eplank, ep
 eplank('Dolphin Pose', 'fd h.7 la.5 co.4', [{**ep(0), 'lean': 134, 'hf': 70, 'ap': 8, 'nod': -16}, {**ep(0), 'lean': 136, 'hf': 72, 'ap': 10, 'nod': -18}], sec=6.0, times=SLOW)
 
@@ -508,7 +511,7 @@ stand('Banded Rear Delt Stretch', 'rd ub.6 sd.4', dict(uR=(-.95, .0, .30)), dict
 BANDW = lambda g: g.stretch(lambda i: g.grip('L', i), lambda i: g.grip('R', i), .03)
 ex('Banded Shoulder Stretch', 'fd rd.6 ch.5', [dict(u=(.80, -.45, .42)), dict(u=(.62, .50, .62)), dict(u=(.60, .80, .0)), dict(u=(.72, .30, -.65)), dict(u=(.60, .80, .0)), dict(u=(.62, .50, .62))], 7.0, [0, .14, .28, .5, .72, .86], {**STAND, 'fw': .07, 'el': (0, 1, -.2), 'eb': 4, 'tw': 175}, flow=True, root='high', rig='grip', gear=BANDW, camera=(.7, .2, 1))
 stand('Banded Triceps Stretch', 'tr la.6', dict(uR=(.04, 1, -.06)), dict(uR=(-.04, 1, -.10)), {'fw': .07, 'elR': (-.3, 0, -1), 'ebR': 150, 'twR': 90, 'uL': (.25, -1, -.25), 'elL': (1, 0, .3), 'ebL': 112, 'twL': 90}, rig='grip', gear=lambda g: (lambda mid: (g.stretch(lambda i: g.grip('R', i), mid, .03), g.stretch(mid, lambda i: g.grip('L', i), .03)))(lambda i: g.at('neck', i) * .55 + g.at('waist', i) * .45 + V(0, 0, -.34)), camera=(.3, .2, -1))
-ex('Banded Terminal Knee Extension', 'q', [dict(kbL=34, hfL=24, apL=0), dict(kbL=2, hfL=2, apL=0)], 2.4, REP, {**STANDR, **HIPS, 'drop': .03}, **{'root': 'fix', 'rig': 'palm', **FK1, 'camera': (.7, .2, 1)}, gear=band_to(lambda g: lambda i: g.at('kneeL', i) + V(0, 0, -.04), (.10, .46, 1.0)))
+ex('Banded Terminal Knee Extension', 'q', [dict(kbL=34, hfL=24, apL=0), dict(kbL=2, hfL=2, apL=0)], 2.4, REP, {**STANDR, **HIPS, 'drop': .005}, **{'root': 'fix', 'rig': 'palm', **FK1, 'camera': (.7, .2, 1)}, gear=band_to(lambda g: lambda i: g.at('kneeL', i) + V(0, 0, -.04), (.10, .46, 1.0)))
 
 ex('Banded Ankle Stretch', 'ca ti.4', [dict(hip=(0, .515, -.02), lean=0), dict(hip=(0, .50, .10), lean=4, knR=(.12, .3, 1))], 6.0, SLOW, {**HK, 'fzR': .40, 'h': (.20, -.35, .25), 'hy': 0}, root='fix', rig='palm', gear=lambda g: (HKM(g), band_to(lambda g: lambda i: g.at('ankleR', i) + V(0, .02, 0), (.12, .08, -.55), h=.20)(g)), camera=(1, .22, .6))
 from sets.d_hinge import thrust, ACROSS
@@ -633,7 +636,7 @@ like('Parallel Bar Dips', 'Straight Bar Dips', 'ch tr.9 fd.7', base={'h': (.22, 
 
 # --- RepDB batch 18: rows and single-arm machine work
 from sets.k_rows import vhandle, dhandle, RM, srow
-ex('Kneeling Cable Row', 'ub la.9 rd.7 bi.6 co.3', [dict(h=(-.12, -.18, .58), lean=10), dict(h=(-.115, -.36, .18), lean=-4)], 3.2, REP, {**KN, 'th': (0, 1, 0), 'el': (.35, -.6, -1), 'nod': 0}, rig='grip', gear=lambda g: (g.mat(-.65, .30), ptower(.85, vhandle)(g)), camera=(1, .22, .55), root='pin', at='knees', leg='fk', arm='ik')
+ex('Kneeling Cable Row', 'ub la.9 rd.7 bi.6 co.3', [dict(h=(-.12, -.18, .58), lean=10), dict(h=(-.115, -.36, .18), lean=-4)], 3.2, REP, {**KN, 'ap': 70, 'th': (0, 1, 0), 'el': (.35, -.6, -1), 'nod': 0}, rig='grip', gear=lambda g: (g.mat(-.65, .30), ptower(.85, vhandle)(g)), camera=(1, .22, .55), root='pin', at='knees', leg='fk', arm='ik')
 srow('Cable Bent-Over Row', RM, (-.02, -.58, .30), (.01, -.42, .06), OV, (.6, -.5, -1), ptower(.12, bar_from, z=1.0), base=dict(lean=50, drop=.07, kn=(.35, 0, 1), nod=-12))
 CS1 = keys_of('Chest-Supported Dumbbell Row')
 like('Chest-Supported Dumbbell Row', 'Single-Arm Chest-Supported Dumbbell Row', keys=[{'hL': CS1[0]['h'], 'hR': CS1[0]['h']}, {'hL': CS1[1]['h'], 'hR': CS1[0]['h'], 'twist': -4}], held='L')
@@ -682,7 +685,7 @@ like('Double Kettlebell Dead Clean', 'Double Kettlebell Dead Split Snatch', 'g q
 from sets.r_cardio import run
 HFA = lambda k, o: {f'hf{k}': -6, f'kb{k}': 128, f'ap{k}': 40, f'hf{o}': 2, f'kb{o}': 4, f'ap{o}': 6, f'u{k}': (.20, -1, .55), f'u{o}': (.20, -1, -.45), f'eb{k}': 90, f'eb{o}': 90, 'drop': -.016}
 HFM = {'hfL': 2, 'kbL': 6, 'apL': 8, 'hfR': 2, 'kbR': 6, 'apR': 8, 'uL': (.20, -1, .05), 'uR': (.20, -1, .05), 'ebL': 90, 'ebR': 90, 'drop': -.016}
-ex('Heel Flicks', 'h q.6 ca.8 g.4', [HFA('R', 'L'), HFM, HFA('L', 'R'), HFM], 1.1, [0, .25, .5, .75], {'el': (.35, 0, -1), 'tw': 78, 'lean': 2}, flow=True, leg='fk', root='high', rig='palm', camera=(.7, .2, 1))
+ex('Heel Flicks', 'h q.6 ca.8 g.4', [HFA('R', 'L'), HFM, HFA('L', 'R'), HFM], 1.1, [0, .25, .5, .75], {'el': (.35, 0, -1), 'tw': 78, 'lean': 2}, flow=True, fast=95, leg='fk', root='high', rig='palm', camera=(.7, .2, 1))
 def side_band(g):
     a = g.at('ankleL', 0); x = float(np.sign(a[0]) or 1) * .95; anchor(g, (x, 0, a[2]), .16); g.stretch(lambda i: g.at('ankleL', i) + V(0, .02, 0), lambda i: V(x, .10, a[2]), .03)
 like('Band Hip Abduction', 'Band Hip Adductions', 'ad hf.3 co.3', keys=[{'haL': 14, 'side': 0}, {'haL': -16, 'hfL': 10, 'side': 4, 'pside': 3}], gear=side_band)
@@ -711,7 +714,7 @@ RC = lambda a, b: {'hL': (-.165, a, .32), 'hR': (-.165, b, .32)}
 RCL = {'hf': 62, 'kb': 84, 'haL': 2, 'haR': 10, 'ap': 30, 'hfR': 50, 'kbR': 100}
 ex('Rope Climb', 'la bi.9 fa.9 ub.7 co.6', [{**RC(.62, .30), 'hip': (0, 1.80, 0), 'lean': 3}, {**RC(.30, .62), 'hip': (0, 1.80, 0), 'lean': 3, 'hfL': 50, 'kbL': 100, 'hfR': 62, 'kbR': 84}], 2.4, REP, {**RCL, 'th': (0, 0, 1), 'el': (.4, -.3, -1), 'nod': 0}, root='fix', leg='fk', arm='ik', rig='grip', gear=climb_rope, camera=(1, .1, .8))
 from sets.r_cardio import sled as rsled
-srow('Sled Row', 'ub la.9 rd.7 bi.6 q.4 co.4', (.0, -.30, .58), (.06, -.34, .14), (0, 1, 0), (.4, -.6, -1), rsled(1.8, strap=True), base=dict(lean=24, drop=.12, fw=.13, fo=14, kn=(.4, 0, 1), nod=-6), hand='w')
+srow('Sled Row', 'ub la.9 rd.7 bi.6 q.4 co.4', (.0, -.30, .58), (.06, -.34, .14), (0, 1, 0), (.4, -.6, -1), rsled(1.8, strap=True), base=dict(lean=24, drop=.12, fw=.13, fo=14, kn=(.4, 0, 1), nod=-6))
 
 # --- RepDB batch 24: archer pull-up and the last floor flows
 from sets.k_rows import prone_incline
