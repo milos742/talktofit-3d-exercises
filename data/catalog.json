@@ -35441,5 +35441,233 @@
   "frames": 102,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "svend-press",
+  "name": "Svend Press",
+  "muscles": [
+   {
+    "name": "Chest",
+    "share": 1.0
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "kettlebell-svend-press",
+  "name": "Kettlebell Svend Press",
+  "muscles": [
+   {
+    "name": "Chest",
+    "share": 1.0
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   },
+   {
+    "name": "Forearms",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "dumbbell-svend-press",
+  "name": "Dumbbell Svend Press",
+  "muscles": [
+   {
+    "name": "Chest",
+    "share": 1.0
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "single-dumbbell-svend-press",
+  "name": "Single Dumbbell Svend Press",
+  "muscles": [
+   {
+    "name": "Chest",
+    "share": 1.0
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "bodyweight-lateral-raise",
+  "name": "Bodyweight Lateral Raise",
+  "muscles": [
+   {
+    "name": "Side Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Traps",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "bodyweight-overhead-press",
+  "name": "Bodyweight Overhead Press",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "dumbbell-curl-and-press",
+  "name": "Dumbbell Curl and Press",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1.0
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.8
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.5
+   },
+   {
+    "name": "Triceps",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 168,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "dumbbell-face-pull",
+  "name": "Dumbbell Face Pull",
+  "muscles": [
+   {
+    "name": "Rear Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.7
+   },
+   {
+    "name": "Traps",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]

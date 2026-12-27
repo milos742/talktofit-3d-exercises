@@ -584,6 +584,25 @@ like('Battle Ropes', 'Battle Rope Double Slam', 'sd fd.8 co.6 la.5 q.4', keys=[U
 PDK = keys_of('Wide-Grip Lat Pulldown')
 like('Wide-Grip Lat Pulldown', 'Wide-Grip Pulldown Behind The Neck', 'la ub.9 rd.6 bi.5 tp.3', keys=[PDK[0], {**PDK[1], 'bar': (.03, -.10), 'lean': 6, 'nod': 24}])
 
+# --- RepDB batch 15: svend presses, bodyweight and dumbbell variants
+SVA, SVB = dict(hL=(-.165, -.20, .23), hR=(.165, -.20, .23)), dict(hL=(-.165, -.18, .52), hR=(.165, -.18, .52))
+def svend(name, m, gear, sec=3.0):
+    ex(name, m, [SVA, SVB], sec, REP, {**STAND, 'fw': .08, 'th': (0, 1, 0), 'el': (.9, -.4, 0)}, root='high', arm='ik', rig='palm', gear=gear, camera=(.8, .2, 1))
+mid = lambda g, i: (g.grip('L', i) + g.grip('R', i)) / 2
+def plate_between(d=.45): return lambda g: g.move(0, d, d, 0x2A2D31, lambda i: mid(g, i) + V(-.018, -.04, 0), lambda i: mid(g, i) + V(.018, -.04, 0))
+def kb_between(g): g.move(2, .20, .20, 0x2A2D31, lambda i: mid(g, i) + V(0, -.02, 0), lambda i: mid(g, i) + V(0, .18, 0))
+def db_between(g): (g.move(0, .09, .09, 0x2A2D31, lambda i: mid(g, i) + V(0, -.16, 0), lambda i: mid(g, i) + V(0, -.07, 0)), g.move(0, .09, .09, 0x2A2D31, lambda i: mid(g, i) + V(0, .07, 0), lambda i: mid(g, i) + V(0, .16, 0)), g.move(0, .03, .03, STEEL, lambda i: mid(g, i) + V(0, -.08, 0), lambda i: mid(g, i) + V(0, .08, 0)))
+svend('Svend Press', 'ch fd.6 tr.4', plate_between(.45))
+svend('Kettlebell Svend Press', 'ch fd.6 tr.4 fa.4', kb_between)
+svend('Dumbbell Svend Press', 'ch fd.6 tr.4', db_between)
+svend('Single Dumbbell Svend Press', 'ch fd.6 tr.4', db_between)
+like('Dumbbell Lateral Raise', 'Bodyweight Lateral Raise', 'sd tp.3', prop=None, held=None)
+like('Standing Dumbbell Overhead Press', 'Bodyweight Overhead Press', 'fd sd.6 tr.6', prop=None, held=None)
+CU = keys_of('Dumbbell Curl'); OP = keys_of('Standing Dumbbell Overhead Press')
+ex('Dumbbell Curl and Press', 'bi fd.8 sd.5 tr.6', [{'h': (.16, -.56, .02), 'el': (.06, 0, -1)}, {'h': (.12, -.04, .22), 'el': (.06, -.2, -1)}, OP[0], OP[1], OP[0], {'h': (.12, -.04, .22), 'el': (.06, -.2, -1)}], 5.6, [0, .16, .30, .50, .70, .84], {'fw': .085, 'fo': 10, 'drop': .004, 'th': (-1, 0, 0)}, flow=True, arm='ik', prop='dumbbell', held='LR', load=.15, camera=(.8, .2, 1))
+FP = keys_of('Cable Rope Face Pulls')
+ex('Dumbbell Face Pull', 'rd ub.7 tp.5', [{'h': (.0, -.30, .40), 'th': (-1, 0, 0), 'el': (.9, -.6, 0), 'lean': 50, 'drop': .07}, {'h': (.16, .06, .10), 'th': (-1, 0, 0), 'el': (1, .1, -.35), 'lean': 50, 'drop': .07}], 3.0, REP, {'fw': .09, 'fo': 10, 'kn': (.2, 0, 1)}, root='high', arm='ik', af='c', prop='dumbbell', held='LR', load=.1, camera=(1, .2, .8))
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
