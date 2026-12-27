@@ -309,6 +309,23 @@ pushup('Single-Arm Plank', 'co ob.8 fd.6 g.4', wide=.16, base=dict(ha=9), armL='
 pushup('Plank Knee Tuck', 'co hf.7 fd.5 q.3', keys=lambda k: [k[0], {**k[0], 'hfR': 56, 'kbR': 108}, k[0], {**k[0], 'hfL': 56, 'kbL': 108}], times=[0, .25, .5, .75], flow=True, sec=3.2)
 pushup('Spiderman Push-Up', 'ch tr.7 fd.7 ob.6 hf.5', keys=lambda k: [k[0], {**k[1], 'hfR': 58, 'kbR': 100, 'haR': 66, 'hrR': 10}, k[0], {**k[1], 'hfL': 58, 'kbL': 100, 'haL': 66, 'hrL': 10}], times=[0, .25, .5, .75], flow=True, sec=4.4)
 
+# --- RepDB batch 3: kettlebell, dumbbell and barbell power moves
+from sets.n_power import JM, RACK as JRACK, DIPJ, DRIVE, OH as JOH
+LOOSE_L = {k + 'L': v for k, v in LOOSE.items()}
+like('Kettlebell Swing', 'One-Arm Kettlebell Swings', 'g h.95 lb.6 co.6 ob.4 fd.4 fa.5', armL='fk', base=LOOSE_L)
+like('Kettlebell Swing', 'One-Arm Dumbbell Swing', 'g h.95 lb.6 co.6 ob.4 fd.4 fa.5', armL='fk', base=LOOSE_L, prop='dumbbell')
+seq('Push Press', 'fd sd.8 tr.8 q.6 g.5 co.4', [(0, JRACK), (.14, JRACK), (.26, DIPJ), (.38, DRIVE), (.52, JOH), (.66, JOH), (.85, {**JRACK, 'drop': .02})], 3.6, CB, **{**OL, 'shy': False})
+like('Dumbbell Push Press', 'One-Arm Dumbbell Push Press', 'fd sd.8 tr.8 q.6 g.5 ob.4', held='L', armR='fk', base={k + 'R': v for k, v in HANG.items()})
+KOH = dict(h=(.0, .63, .0), el=(1, -.4, .3), th=(-.9, 0, -.45), sh=(-.004, .03, 0))
+KRK = lambda **m: dict(**KR, **m)
+DKB = dict(arm='ik', root='bal', prop='kettlebell-rack', held='LR', load=.25, fast=True)
+seq('Double Kettlebell Jerk', 'fd sd.8 tr.8 q.7 g.5 tp.4', [(0, KRK(drop=.004)), (.14, KRK(drop=.004)), (.26, KRK(drop=.075, lean=3)), (.36, dict(drop=-.02, fp=18, h=(.0, .30, .12), el=(1, -.6, .3), th=(-.9, 0, -.45))), (.44, dict(KOH, drop=.09, lean=2)), (.56, dict(KOH, drop=.004)), (.70, dict(KOH, drop=.004)), (.86, KRK(drop=.01))], 3.8, KS, **DKB)
+seq('Double Kettlebell Split Jerk', 'fd sd.8 tr.8 q.8 g.6 tp.4', [(0, KRK(drop=.004)), (.12, KRK(drop=.004)), (.24, KRK(drop=.075, lean=3)), (.33, dict(drop=-.02, fp=18, h=(.0, .30, .12), el=(1, -.6, .3), th=(-.9, 0, -.45))), (.42, dict(KOH, drop=.13, fzR=.34, fzL=-.40, fpL=40, knL=(.06, -.35, 1))), (.54, dict(KOH, drop=.13, fzR=.34, fzL=-.40, fpL=40, knL=(.06, -.35, 1))), (.68, dict(KOH, drop=.004)), (.78, dict(KOH, drop=.004)), (.90, KRK(drop=.01))], 4.4, KS, **DKB)
+seq('Double Kettlebell Dead Clean', 'g h.8 fd.6 tp.6 q.7 fa.4', [(0, dict(drop=.20, lean=50, h=(-.08, -.58, .02), nod=-14)), (.16, dict(drop=.05, lean=20, h=(-.06, -.58, .12))), (.26, dict(drop=.0, lean=-2, h=(.0, -.28, .28), el=(.7, -.6, -.5))), (.36, KRK(drop=.025, lean=0)), (.54, KRK(drop=.004)), (.70, dict(drop=.0, lean=-2, h=(.0, -.28, .28), el=(.7, -.6, -.5))), (.86, dict(drop=.20, lean=50, h=(-.08, -.58, .02), nod=-14))], 3.8, KS, **DKB)
+seq('Kettlebell Rack Hold', 'co fd.5 ub.6 g.3', [(0, KRK(drop=.004)), (.5, KRK(drop=.004, lean=1))], 4.0, KS, **DKB)
+like('Pistol Squat', 'Kettlebell Pistol Squat', 'q g.9 ad.4 hf.4 co.4', base=dict(GOBLET), arm='ik', af='c', prop='goblet-kettlebell')
+like('Pistol Squat', 'Dumbbell Pistol Squat', 'q g.9 ad.4 hf.4 co.4', base=dict(GOBLET), arm='ik', af='c', prop='goblet-dumbbell')
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
