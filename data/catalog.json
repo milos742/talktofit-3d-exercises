@@ -35097,5 +35097,133 @@
   "frames": 180,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "walking",
+  "name": "Walking",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.5
+   },
+   {
+    "name": "Calves",
+    "share": 0.4
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 36,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "heel-to-toe-walk",
+  "name": "Heel-to-Toe Walk",
+  "muscles": [
+   {
+    "name": "Calves",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   },
+   {
+    "name": "Abductors",
+    "share": 0.4
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "lateral-leg-swing",
+  "name": "Lateral Leg Swing",
+  "muscles": [
+   {
+    "name": "Abductors",
+    "share": 1.0
+   },
+   {
+    "name": "Adductors",
+    "share": 0.8
+   },
+   {
+    "name": "Glutes",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 57,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "sandbag-carry",
+  "name": "Sandbag Carry",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Forearms",
+    "share": 0.6
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.6
+   },
+   {
+    "name": "Quads",
+    "share": 0.4
+   },
+   {
+    "name": "Glutes",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 42,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]
