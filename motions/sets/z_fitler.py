@@ -713,6 +713,11 @@ ex('Rope Climb', 'la bi.9 fa.9 ub.7 co.6', [{**RC(.62, .30), 'hip': (0, 1.80, 0)
 from sets.r_cardio import sled as rsled
 srow('Sled Row', 'ub la.9 rd.7 bi.6 q.4 co.4', (.0, -.30, .58), (.06, -.34, .14), (0, 1, 0), (.4, -.6, -1), rsled(1.8, strap=True), base=dict(lean=24, drop=.12, fw=.13, fo=14, kn=(.4, 0, 1), nod=-6), hand='w')
 
+# --- RepDB batch 24: archer pull-up and the last floor flows
+from sets.k_rows import prone_incline
+BOR = keys_of('Barbell Bent Over Row')
+like('Chest-Supported Dumbbell Row', 'Chest-Supported Smith Machine Row', keys=[BOR[0], {'bar': (-.33, .24)}], base={'h': None, 'gw': .165, 'th': (-1, 0, 0), 'el': (.45, -.1, -1)}, arm='bar', barf='press', zbar=True, prop='bar-heavy', held=None, gear=lambda g: (prone_incline()(g), smith(g)))
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
