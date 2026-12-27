@@ -30819,5 +30819,265 @@
   "frames": 96,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "push-ups-close-triceps-position",
+  "name": "Push-Ups - Close Triceps Position",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1.0
+   },
+   {
+    "name": "Chest",
+    "share": 0.8
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "deficit-push-ups",
+  "name": "Deficit Push Ups",
+  "muscles": [
+   {
+    "name": "Chest",
+    "share": 1.0
+   },
+   {
+    "name": "Triceps",
+    "share": 0.8
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.7
+   },
+   {
+    "name": "Core",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-push-up",
+  "name": "Banded Push-Up",
+  "muscles": [
+   {
+    "name": "Chest",
+    "share": 1.0
+   },
+   {
+    "name": "Triceps",
+    "share": 0.8
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.7
+   },
+   {
+    "name": "Core",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 90,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "incline-plank-hold",
+  "name": "Incline Plank Hold",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.5
+   },
+   {
+    "name": "Triceps",
+    "share": 0.3
+   },
+   {
+    "name": "Glutes",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "bench-decline-plank-hold",
+  "name": "Bench Decline Plank Hold",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Triceps",
+    "share": 0.3
+   },
+   {
+    "name": "Glutes",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "single-arm-plank",
+  "name": "Single-Arm Plank",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Obliques",
+    "share": 0.8
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Glutes",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "plank-knee-tuck",
+  "name": "Plank Knee Tuck",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.7
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.5
+   },
+   {
+    "name": "Quads",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "spiderman-push-up",
+  "name": "Spiderman Push-Up",
+  "muscles": [
+   {
+    "name": "Chest",
+    "share": 1.0
+   },
+   {
+    "name": "Triceps",
+    "share": 0.7
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.7
+   },
+   {
+    "name": "Obliques",
+    "share": 0.6
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 132,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]

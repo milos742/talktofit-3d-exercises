@@ -294,6 +294,21 @@ over('Kettlebell Overhead Triceps Extension', None, base={'lean': 0, 'u': (.06, 
 over('EZ-Bar Overhead Tricep Extension', None, base={'lean': 0, 'u': (.10, 1, .02), 'el': (.12, .3, -1), 'tw': 178}, keys=[dict(eb=124), dict(eb=8)], prop='ez', root='bal')
 over('Barbell Overhead Extension', None, base={'lean': 0, 'u': (.10, 1, .02), 'el': (.12, .3, -1), 'tw': 178}, keys=[dict(eb=124), dict(eb=8)], prop='bar-light', root='bal')
 
+# --- RepDB batch 2: push-ups and planks
+from sets.g_push import box as pbox, bench_x, feet_bench
+pushup('Push-Ups - Close Triceps Position', 'tr ch.8 fd.6 co.4', wide=.13, el=(.35, .1, -1), low=.24)
+pushup('Deficit Push Ups', 'ch tr.8 fd.7 co.4', hy=.10, low=.16, gear=pbox(.10))
+def band_back(g):
+    back = lambda i: (g.at('neck', i) * .7 + g.at('waist', i) * .3) + V(0, .17, 0)
+    g.stretch(lambda i: g.grip('L', i), back, .03); g.stretch(back, lambda i: g.grip('R', i), .03)
+pushup('Banded Push-Up', 'ch tr.8 fd.7 co.4', gear=band_back)
+PH = lambda k: [k[0], {**k[0], 'bend': 1}]
+pushup('Incline Plank Hold', 'co fd.5 tr.3 g.3', hy=.44, gear=bench_x(.44), keys=PH, times=HOLD, sec=4.0)
+pushup('Bench Decline Plank Hold', 'co fd.6 tr.3 g.3', fy=.42, arm=.492, gear=feet_bench(.42), keys=PH, times=HOLD, sec=4.0)
+pushup('Single-Arm Plank', 'co ob.8 fd.6 g.4', wide=.16, base=dict(ha=9), armL='fk', hand=dict(uL=(.08, .12, 1), elL=(1, 0, .2), ebL=6, twL=90), keys=PH, times=HOLD, sec=4.0)
+pushup('Plank Knee Tuck', 'co hf.7 fd.5 q.3', keys=lambda k: [k[0], {**k[0], 'hfR': 56, 'kbR': 108}, k[0], {**k[0], 'hfL': 56, 'kbL': 108}], times=[0, .25, .5, .75], flow=True, sec=3.2)
+pushup('Spiderman Push-Up', 'ch tr.7 fd.7 ob.6 hf.5', keys=lambda k: [k[0], {**k[1], 'hfR': 58, 'kbR': 100, 'haR': 66, 'hrR': 10}, k[0], {**k[1], 'hfL': 58, 'kbL': 100, 'haL': 66, 'hrL': 10}], times=[0, .25, .5, .75], flow=True, sec=4.4)
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
