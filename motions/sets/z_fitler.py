@@ -631,6 +631,21 @@ pushup('Pushups (Close and Wide Hand Positions)', 'ch tr.8 fd.7 co.4', wide=.36,
 def straight_bar(g): y, z = g.grip('L', 0)[1] - .02, (g.grip('L', 0)[2] + g.grip('R', 0)[2]) / 2; g.tube([-.7, y, z], [.7, y, z], .02); [g.beam([s * .7, 0, z], [s * .7, y + .04, z], .07) for s in (-1, 1)]
 like('Parallel Bar Dips', 'Straight Bar Dips', 'ch tr.9 fd.7', base={'h': (.22, 1.20, .17), 'th': (-1, 0, 0), 'el': (.6, .1, -1)}, keys=[{'hip': (0, 1.27, -.02), 'lean': 10}, {'hip': (0, 1.00, -.16), 'lean': 42, 'hf': 14, 'nod': -6}], gear=straight_bar)
 
+# --- RepDB batch 18: rows and single-arm machine work
+from sets.k_rows import vhandle, dhandle, RM, srow
+ex('Kneeling Cable Row', 'ub la.9 rd.7 bi.6 co.3', [dict(h=(-.12, -.18, .58), lean=10), dict(h=(-.115, -.36, .18), lean=-4)], 3.2, REP, {**KN, 'th': (0, 1, 0), 'el': (.35, -.6, -1), 'nod': 0}, rig='grip', gear=lambda g: (g.mat(-.65, .30), ptower(.85, vhandle)(g)), camera=(1, .22, .55), root='pin', at='knees', leg='fk', arm='ik')
+srow('Cable Bent-Over Row', RM, (-.02, -.58, .30), (.01, -.42, .06), OV, (.6, -.5, -1), ptower(.12, bar_from, z=1.0), base=dict(lean=50, drop=.07, kn=(.35, 0, 1), nod=-12))
+CS1 = keys_of('Chest-Supported Dumbbell Row')
+like('Chest-Supported Dumbbell Row', 'Single-Arm Chest-Supported Dumbbell Row', keys=[{'hL': CS1[0]['h'], 'hR': CS1[0]['h']}, {'hL': CS1[1]['h'], 'hR': CS1[0]['h'], 'twist': -4}], held='L')
+LR1 = keys_of('Machine Lateral Raise')
+like('Machine Lateral Raise', 'Single-Arm Plate-Loaded Lateral Raise', keys=[{'uL': LR1[0]['u'], 'elL': LR1[0]['el'], 'uR': LR1[0]['u'], 'elR': LR1[0]['el']}, {'uL': LR1[1]['u'], 'elL': LR1[1]['el'], 'uR': LR1[0]['u'], 'elR': LR1[0]['el'], 'side': 3}])
+PS = keys_of('Pistol Squat')
+like('Pistol Squat', 'Shrimp Squat', 'q g.9 h.4 co.5', keys=[{**PS[0], 'hf': -14, 'kb': 96, 'ap': 30}, {**PS[1], 'drop': .28, 'lean': 40, 'hf': -8, 'kb': 116, 'ap': 34}])
+like('Pistol Squat', 'Single-Leg High Box Squat', 'q g.9 h.3 co.4', keys=[PS[0], {**PS[1], 'drop': .17, 'lean': 30, 'hf': 66, 'kb': 10}], gear=box_behind(.56, -.30))
+ex('Band Pull Apart', 'rd ub.9 tp.5', [{**FWDA, 'u': (.10, .12, 1), 'tw': 0}, {**SIDEA, 'u': (1, .10, .06), 'tw': 0}], 3.0, REP, STAND, root='high', rig='grip', gear=BANDW, camera=(.7, .2, 1))
+copen_k = lambda g: (lambda q: (g.slab([q[0] + .02, q[1] - .055, 0], V(0, 1, 0), (.42, 1.0, .08)), [(g.beam([q[0] + .02, 0, z], [q[0] + .02, q[1] - .12, z], .06), g.box([q[0] + .02, .02, z], [.42, .04, .06])) for z in (-.36, .36)]))(g.at('kneeR'))
+like('Copenhagen Plank', 'Bent-Knee Copenhagen Raises', base={'pin': (.34, .575, 0), 'kbR': 90}, at='kneeR', gear=copen_k)
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
