@@ -33963,5 +33963,361 @@
   "frames": 180,
   "fps": 30,
   "set": "z_fitler"
+ },
+ {
+  "id": "banded-hamstring-stretch",
+  "name": "Banded Hamstring Stretch",
+  "muscles": [
+   {
+    "name": "Hamstrings",
+    "share": 1.0
+   },
+   {
+    "name": "Calves",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-adductor-stretch",
+  "name": "Banded Adductor Stretch",
+  "muscles": [
+   {
+    "name": "Adductors",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-it-band-stretch",
+  "name": "Banded IT-Band Stretch",
+  "muscles": [
+   {
+    "name": "Abductors",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.6
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-calf-stretch",
+  "name": "Banded Calf Stretch",
+  "muscles": [
+   {
+    "name": "Calves",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-chest-stretch",
+  "name": "Banded Chest Stretch",
+  "muscles": [
+   {
+    "name": "Chest",
+    "share": 1.0
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.7
+   },
+   {
+    "name": "Biceps",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-lat-stretch",
+  "name": "Banded Lat Stretch",
+  "muscles": [
+   {
+    "name": "Lats",
+    "share": 1.0
+   },
+   {
+    "name": "Triceps",
+    "share": 0.4
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-rear-delt-stretch",
+  "name": "Banded Rear Delt Stretch",
+  "muscles": [
+   {
+    "name": "Rear Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.6
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-shoulder-stretch",
+  "name": "Banded Shoulder Stretch",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Rear Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Chest",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 210,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-triceps-stretch",
+  "name": "Banded Triceps Stretch",
+  "muscles": [
+   {
+    "name": "Triceps",
+    "share": 1.0
+   },
+   {
+    "name": "Lats",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-terminal-knee-extension",
+  "name": "Banded Terminal Knee Extension",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 72,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-ankle-stretch",
+  "name": "Banded Ankle Stretch",
+  "muscles": [
+   {
+    "name": "Calves",
+    "share": 1.0
+   },
+   {
+    "name": "Tibialis",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 180,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-hip-thrust",
+  "name": "Banded Hip Thrust",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.4
+   },
+   {
+    "name": "Abductors",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 102,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-kneeling-hip-thrust",
+  "name": "Banded Kneeling Hip Thrust",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 78,
+  "fps": 30,
+  "set": "z_fitler"
+ },
+ {
+  "id": "banded-seated-hip-abduction",
+  "name": "Banded Seated Hip Abduction",
+  "muscles": [
+   {
+    "name": "Abductors",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.8
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "neck",
+    "label": "Head drops forward",
+    "region": "neck"
+   }
+  ],
+  "frames": 72,
+  "fps": 30,
+  "set": "z_fitler"
  }
 ]

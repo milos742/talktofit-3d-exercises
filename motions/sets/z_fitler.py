@@ -483,6 +483,39 @@ ex('Bench Figure-4 Glute Stretch', 'g ab.6 lb.3', [dict(lean=6, nod=-4), dict(le
 from sets.m_core import LEGF
 floor('Bench Hollow Hold', 'co hf.6', [dict(hf=106, lean=-88, bend=22), dict(hf=108, lean=-87, bend=23)], 6.0, SLOW, {'kb': 4, 'ha': 1, 'ap': 28, 'nod': 8, 'u': (.10, 1, .24), 'el': (1, 0, .2), 'eb': 8, 'tw': 90, 'floor': .44}, gear=lambda g: g.box([0, .21, g.at('hips', 0)[2] + .20], [.30, .42, 1.15], BENCH_C, .02), **LEGF)
 
+# --- RepDB batch 10: with a band
+from gear import BAND as BANDC
+def anchor(g, p, h): g.beam([p[0], 0, p[2]], [p[0], h, p[2]], .06, color=0x8A9298)
+def band_to(owner, at, h=None):
+    """A band from a point of the body to a fixed post (at: x, y, z of the post, in metres)."""
+    def f(g):
+        x, y, z = at; anchor(g, (x, 0, z), (h or y) + .06); g.stretch(owner(g), lambda i: V(x, y, z), .03)
+    return f
+grip = lambda k: (lambda g: lambda i: g.grip(k, i))
+sole = lambda k: (lambda g: lambda i: g.sole(k, i, .01, .10))
+def hands_to_sole(k): return lambda g: (g.stretch(lambda i: g.grip('L', i), lambda i: g.sole(k, i, .01, .10), .025), g.stretch(lambda i: g.grip('R', i), lambda i: g.sole(k, i, .01, .10), .025), g.mat(-1.4, .5))
+from sets.p_straps import straps
+SUP = {'hip': (0, 0, -.6), 'lean': -90, 'nod': 4, 'hfR': 91, 'kbR': 5, 'ap': -4, 'el': (1, 0, -.2), 'eb': 34, 'tw': 90}
+SUPK = dict(root='rest', on=('pelvis', 'chest'), af='c', leg='fk', lf='w', rig='grip', camera=(1, .2, .5))
+ex('Banded Hamstring Stretch', 'h ca.5', [dict(hfL=138, kbL=6, eb=40), dict(hfL=154, kbL=4, eb=60)], 6.0, SLOW, {**SUP, 'haL': 2, 'u': (.08, .30, 1)}, **SUPK, gear=hands_to_sole('L'))
+ex('Banded Adductor Stretch', 'ad h.5', [dict(haL=24, eb=40), dict(haL=46, eb=30)], 6.0, SLOW, {**SUP, 'hfL': 150, 'kbL': 4, 'u': (.30, .30, 1)}, **SUPK, gear=hands_to_sole('L'))
+ex('Banded IT-Band Stretch', 'ab g.6 h.3', [dict(haL=-8, eb=40), dict(haL=-26, eb=30)], 6.0, SLOW, {**SUP, 'hfL': 146, 'kbL': 4, 'u': (-.20, .30, 1)}, **SUPK, gear=hands_to_sole('L'))
+like('Seated Hamstring and Calf Stretch', 'Banded Calf Stretch', 'ca h.4', keys=[dict(lean=4, apR=-10, hL=(-.12, .40, .62), hR=(.04, .40, .62)), dict(lean=10, nod=-6, apR=-26, hL=(-.11, .38, .58), hR=(.05, .38, .58))])
+
+stand('Banded Chest Stretch', 'ch fd.7 bi.3', dict(twist=-6, look=-4), dict(twist=-18, look=-10), {'fw': .07, 'uR': (1, .02, -.30), 'elR': (0, 1, 0), 'ebR': 8, 'twR': 90, 'uL': (.30, -1, .1), 'elL': (.5, 0, -1), 'ebL': 10, 'twL': 60}, rig='grip', gear=band_to(grip('R'), (1.15, 1.30, -.55)))
+stand('Banded Lat Stretch', 'la tr.4 ub.4', dict(lean=50, drop=.04, hip=(0, 0, -.04)), dict(lean=62, drop=.07, hip=(0, 0, -.12), nod=-6), {'fw': .08, 'uR': (.06, .45, 1), 'elR': (1, 0, 0), 'ebR': 6, 'twR': 90, 'uL': (.20, -1, .3), 'elL': (.5, 0, -1), 'ebL': 30, 'twL': 60, 'kn': (.1, 0, 1)}, rig='grip', gear=band_to(grip('R'), (.20, 1.35, 1.05)))
+stand('Banded Rear Delt Stretch', 'rd ub.6 sd.4', dict(uR=(-.95, .0, .30)), dict(uR=(-.95, .02, .18)), {'fw': .07, 'elR': (0, -.2, 1), 'ebR': 8, 'twR': 90, 'uL': (.30, -1, .1), 'elL': (.5, 0, -1), 'ebL': 10, 'twL': 60}, rig='grip', gear=band_to(grip('R'), (-1.05, 1.30, .35)))
+BANDW = lambda g: g.stretch(lambda i: g.grip('L', i), lambda i: g.grip('R', i), .03)
+ex('Banded Shoulder Stretch', 'fd rd.6 ch.5', [dict(u=(.80, -.45, .42)), dict(u=(.62, .50, .62)), dict(u=(.60, .80, .0)), dict(u=(.72, .30, -.65)), dict(u=(.60, .80, .0)), dict(u=(.62, .50, .62))], 7.0, [0, .14, .28, .5, .72, .86], {**STAND, 'fw': .07, 'el': (0, 1, -.2), 'eb': 4, 'tw': 175}, flow=True, root='high', rig='grip', gear=BANDW, camera=(.7, .2, 1))
+stand('Banded Triceps Stretch', 'tr la.6', dict(uR=(.04, 1, -.06)), dict(uR=(-.04, 1, -.10)), {'fw': .07, 'elR': (-.3, 0, -1), 'ebR': 150, 'twR': 90, 'uL': (.25, -1, -.25), 'elL': (1, 0, .3), 'ebL': 112, 'twL': 90}, rig='grip', gear=lambda g: (lambda mid: (g.stretch(lambda i: g.grip('R', i), mid, .03), g.stretch(mid, lambda i: g.grip('L', i), .03)))(lambda i: g.at('neck', i) * .55 + g.at('waist', i) * .45 + V(0, 0, -.34)), camera=(.3, .2, -1))
+ex('Banded Terminal Knee Extension', 'q', [dict(kbL=34, hfL=24, apL=0), dict(kbL=2, hfL=2, apL=0)], 2.4, REP, {**STANDR, **HIPS, 'drop': .03}, **{'root': 'fix', 'rig': 'palm', **FK1, 'camera': (.7, .2, 1)}, gear=band_to(lambda g: lambda i: g.at('kneeL', i) + V(0, 0, -.04), (.10, .46, 1.0)))
+
+ex('Banded Ankle Stretch', 'ca ti.4', [dict(hip=(0, .515, -.02), lean=0), dict(hip=(0, .50, .10), lean=4, knR=(.12, .3, 1))], 6.0, SLOW, {**HK, 'fzR': .40, 'h': (.20, -.35, .25), 'hy': 0}, root='fix', rig='palm', gear=lambda g: (HKM(g), band_to(lambda g: lambda i: g.at('ankleR', i) + V(0, .02, 0), (.12, .08, -.55), h=.20)(g)), camera=(1, .22, .6))
+from sets.d_hinge import thrust, ACROSS
+thrust('Banded Hip Thrust', 'g h.4 ab.5', ACROSS, gear=lambda g: g.loop('thigh', .84, .05), af='c')
+knl('Banded Kneeling Hip Thrust', 'g h.4', dict(hf=58, kb=150, lean=24, ap=70), dict(hf=0, kb=92, lean=-2, ap=66), {'u': (.15, -1, .10), 'el': (.4, 0, -1), 'eb': 12, 'tw': 80}, sec=2.6, times=REP, gear=lambda g: (matf(-.8, .6)(g), band_to(lambda g: lambda i: g.at('hips', i) + V(0, -.02, -.10), (0, .45, -.95))(g)))
+ex('Banded Seated Hip Abduction', 'ab g.8', [dict(kn=(.2, .4, 1)), dict(kn=(1, .25, .55))], 2.4, REP, {**SEATB, 'h': (.20, -.40, .05), 'hy': 0}, root='fix', rig='palm', gear=lambda g: (bench_seat(g), g.loop('thigh', .84, .05)), camera=(.6, .25, 1))
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
