@@ -543,6 +543,25 @@ ex('Planche', 'fd co.9 ch.6 tr.6', [dict(hip=(0, .46, -.32), lean=96), dict(hip=
 pushup('Planche Lean', 'fd ch.6 tr.5 co.6', fz=-.22, keys=lambda k: [k[0], {**k[0], 'bend': 1}], times=HOLD, sec=4.0, hand=dict(hy=20))
 pushup('Pseudo Planche Push Ups', 'ch fd.8 tr.7 co.5', fz=-.20, hand=dict(hy=30), el=(.2, .1, -1))
 
+# --- RepDB batch 12: floor core, ball and wall
+floor('Flutter Kicks', 'co hf.8 q.3', [dict(hfL=112, hfR=100), dict(hfL=100, hfR=112)], 1.0, [0, .5], {'kb': 5, 'ap': 22, 'ha': 3, **TA, 'nod': 10}, flow=True, **LEGF)
+floor('Cross-Body Crunch', 'ob co.8', [dict(bend=0), dict(bend=34, lean=-86, twist=-26, look=-6, nod=12), dict(bend=0), dict(bend=34, lean=-86, twist=26, look=6, nod=12)], 4.4, [0, .25, .5, .75], {**CFEET, **HEAD}, flow=True)
+from sets.d_hinge import BALL, swiss
+ex('Stability Ball Hip Bridge', 'g h.7 co.4', [{**up_(0), 'fz': .21, 'fp': -52}, {**up_(26), 'fz': .21, 'fp': -52}], 3.0, REP, {**BRIDGE, 'fy': 2 * BALL - .01, 'fw': .05}, gear=swiss, **ONBACK)
+pushup('Stability Ball Push-Up (Hands on Ball)', 'ch tr.8 fd.7 co.6', wide=.13, hy=.53, el=(.4, .1, -1), gear=ball_at(lambda g, i: (g.grip('L', 0) + g.grip('R', 0)) / 2 + V(0, 0, .0), .56))
+def wall_at_hands(g): z = (g.grip('L', 0)[2] + g.grip('R', 0)[2]) / 2 + .035; g.box([0, 1.1, z + .03], [1.6, 2.2, .06], 0xDDE2E6, .01)
+pushup('Wall Push Ups', 'ch tr.7 fd.6', hy=1.22, low=.34, el=(.6, .1, -.8), gear=wall_at_hands, camera=(1, .2, .7))
+from sets.a_squat import wall as sq_wall
+ex('Stability Ball Wall Squat', 'q g.7 ad.4', [dict(hip=(0, .93, -.30), lean=-4), dict(hip=(0, .55, -.38), lean=-6)], 3.6, LOWER, {'fw': .085, 'fo': 6, 'fz': .10, 'u': (.25, -1, .35), 'el': (.4, 0, -1), 'eb': 30, 'tw': 150}, root='fix', gear=lambda g: (ball_at(lambda g, i: V(0, 0, g.at('waist', i)[2] - .27), .56)(g) if False else 0, g.box([0, 1.0, -1.06], [1.3, 2.0, .06], 0xDDE3E6, .01), g.move(2, .56, .56, BLUE, lambda i: V(0, g.at('waist', i)[1] - .28, g.at('waist', i)[2] - .40), lambda i: V(0, g.at('waist', i)[1] + .28, g.at('waist', i)[2] - .40))), camera=(1, .22, .7))
+def door_wall(g):
+    h, n = g.at('hips'), g.at('neck'); d = 1 if h[2] > n[2] else -1; z = h[2] + d * .19; g.box([-.50, .80, z + d * .03], [1.0, 1.6, .06], 0xDDE2E6, .01); g.mat(min(n[2], z) - .5, max(n[2], z) + 1.0)
+floor('Wall Hamstring Stretch', 'h ca.5', [dict(hfL=172), dict(hfL=176, apL=-10)], 6.0, SLOW, {**FLAT, **LYA, 'hfR': 92, 'kbR': 4, 'kbL': 4}, **{**LEGF, 'gear': door_wall, 'camera': (1, .3, -.5)})
+
+UPSD = dict(on=('chest', 'upper', 'head'))
+BACKH = dict(u=(.22, -1, -.10), el=(1, 0, 0), eb=112, tw=90)
+floor('Supported Shoulderstand', 'co lb.5 g.4 tr.3', [dict(lean=-172, bend=-4), dict(lean=-174, bend=-6)], 6.0, SLOW, {**BACKH, 'hf': 180, 'kb': 4, 'ap': 20, 'ha': 1, 'nod': 75}, **{**LEGF, **UPSD})
+floor('Plow Pose', 'lb h.7 ub.5', [dict(lean=-160, hf=290), dict(lean=-163, hf=295)], 6.0, SLOW, {'u': (.15, -.30, -1), 'el': (1, 0, 0), 'eb': 6, 'tw': 176, 'kb': 4, 'ap': 30, 'ha': 1, 'nod': 75}, **{**LEGF, **UPSD})
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
