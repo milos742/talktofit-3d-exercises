@@ -386,6 +386,24 @@ floor('Cocoons', 'co hf.7 ob.3', [dict(bend=0, hf=96, kb=6), dict(bend=34, lean=
 floor('Scissor Kick', 'co hf.8 ad.4', [dict(hfL=122, hfR=106, haL=6, haR=6), dict(hfL=110, hfR=118, haL=2, haR=2), dict(hfL=106, hfR=122, haL=6, haR=6), dict(hfL=118, hfR=110, haL=2, haR=2)], 1.8, None, {'kb': 6, 'ap': 20, **TA, 'nod': 10}, flow=True, **LEGF)
 like('Lying Leg Curl', 'Single Leg Lying Leg Curl', 'h ca.35 g.3', keys=[dict(kbR=6, kbL=6), dict(kbR=104, kbL=6)])
 
+# --- RepDB batch 6: sitting on the floor (feet placed on the floor, hands flat)
+from sets.q_mobility import SITF, FLO, A90
+def sit(name, m, a, b, base, sec=6.0, times=SLOW, **kw): ex(name, m, [a, b], sec, times, {**SITF, 'fw': .1, **base}, **{**FLO, 'camera': (.7, .25, 1), **kw})
+sit('90/90 Hold', 'g ab.7 ad.7 hf.5', dict(A90), {**A90, 'lean': -22}, {})
+sit('Lean-Back 90/90 Hold', 'g ab.7 ad.7 hf.6 co.3', {**A90, 'lean': -40, 'h': (.26, 0, -.56)}, {**A90, 'lean': -44, 'h': (.26, 0, -.58)}, {})
+sit('Butterfly Stretch', 'ad g.5', dict(lean=6, ft=(.06, -.02, .34), kn=(1, .35, .3)), dict(lean=16, nod=-8, ft=(.06, -.02, .34), kn=(1, .30, .3)), {'h': (.16, 0, .36), 'hy': 0})
+sit('Easy Pose', 'g ad.4 co.3 lb.3', dict(lean=2, ftR=(-.16, -.01, .22), ftL=(-.16, -.02, .30), kn=(1, .3, .4)), dict(lean=3, ftR=(-.16, -.01, .22), ftL=(-.16, -.02, .30), kn=(1, .3, .4), sh=(0, .004, 0)), {'h': (.32, 0, .16), 'hy': 0})
+sit('Seated Forward Fold', 'h lb.7 ca.4', dict(lean=36, bend=16, nod=10, ft=(.10, -.02, .90)), dict(lean=44, bend=20, nod=14, ft=(.10, -.02, .90)), {'h': (.17, 0, .62), 'hy': 0, 'kn': (.1, 1, 0)})
+sit('Head-to-Knee Pose', 'h lb.6 ad.4', dict(lean=34, bend=14, nod=10, twist=-8, ftR=(.10, -.02, .90), ftL=(-.02, -.01, .26), knL=(1, .2, .3), knR=(.1, 1, 0)), dict(lean=42, bend=18, nod=14, twist=-10, ftR=(.10, -.02, .90), ftL=(-.02, -.01, .26), knL=(1, .2, .3), knR=(.1, 1, 0)), {'hR': (.12, 0, .62), 'hL': (-.06, 0, .62), 'hy': 0})
+sit('Seated Straddle Stretch', 'ad h.7 lb.5', dict(lean=24, bend=10, ft=(.55, -.02, .62)), dict(lean=32, bend=14, ft=(.55, -.02, .62)), {'h': (.22, 0, .48), 'hy': 0, 'kn': (.1, 1, 0)})
+sit('Seated Spinal Twist', 'ob lb.7 g.5', dict(twist=-34, look=-16, ftL=(.08, -.02, .86), ftR=(-.12, -.01, .38), knR=(.1, 1, .3), knL=(.1, 1, 0)), dict(twist=-42, look=-22, ftL=(.08, -.02, .86), ftR=(-.12, -.01, .38), knR=(.1, 1, .3), knL=(.1, 1, 0)), {'lean': -6, 'hR': (.22, 0, -.30), 'hL': (-.14, 0, .34), 'hy': 0})
+FWD = dict(u=(.12, .10, 1), el=(1, 0, -.2), eb=8, tw=90); TARM = dict(u=(1, .0, .02), el=(0, -.2, -1), eb=6, tw=90)
+sit('Boat Pose', 'co hf.8 q.4', dict(lean=-38, ft=(.08, .46, .58), kn=(.1, 1, 0), **FWD), dict(lean=-40, ft=(.08, .48, .58), kn=(.1, 1, 0), **FWD), {}, arm='fk')
+ex('V-Sit', 'co hf.8 q.4', [dict(lean=-56, ft=(.08, .12, .82), **FWD), dict(lean=-34, ft=(.08, .62, .52), u=(.12, .35, 1))], 3.0, REP, {**SITF, 'fw': .1, 'kn': (.1, 1, 0), 'el': (1, 0, -.2), 'eb': 8, 'tw': 90}, **{**FLO, 'arm': 'fk', 'camera': (.7, .25, 1)})
+ex('Pilates Spine Stretch Forward', 'lb h.6 co.4', [dict(lean=-4, bend=0, nod=0), dict(lean=36, bend=26, nod=18)], 5.0, SLOW, {**SITF, 'fw': .1, 'ft': (.22, -.02, .86), 'kn': (.1, 1, 0), **FWD, 'u': (.12, -.05, 1)}, **{**FLO, 'arm': 'fk', 'camera': (.7, .25, 1)})
+ex('Pilates Saw', 'ob h.6 lb.5', [dict(twist=0, lean=-2), dict(twist=-44, lean=30, bend=12, nod=8), dict(twist=0, lean=-2), dict(twist=44, lean=30, bend=12, nod=8)], 6.0, None, {**SITF, 'fw': .1, 'ft': (.30, -.02, .80), 'kn': (.1, 1, 0), **TARM}, flow=True, **{**FLO, 'arm': 'fk', 'camera': (.7, .3, 1)})
+ex('Pilates Spine Twist', 'ob co.6 lb.4', [dict(twist=-46, look=-12), dict(twist=0), dict(twist=46, look=12), dict(twist=0)], 5.0, None, {**SITF, 'lean': -2, 'fw': .1, 'ft': (.08, -.02, .88), 'kn': (.1, 1, 0), **TARM}, flow=True, **{**FLO, 'arm': 'fk', 'camera': (.7, .3, 1)})
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
