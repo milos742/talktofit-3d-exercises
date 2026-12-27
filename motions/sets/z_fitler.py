@@ -701,7 +701,7 @@ def bench_heel(g): a = g.at('ankleL', 0); h = max(a[1] - .07, .2); g.box([a[0] +
 like('Band Hip Abduction', 'Bench Adductor Stretch', 'ad h.3', keys=[{'drop': .05, 'side': 0}, {'drop': .14, 'side': 10, 'pside': 4, 'lean': 8}], base={'haL': 66, 'hfL': 0, 'kbL': 3, 'apL': -10, 'fwR': .03, 'knR': (.3, 0, 1)}, gear=bench_heel, seconds=6.0, times=SLOW)
 def band_curl(g): [g.stretch(lambda i, k=k: g.grip(k, i) + V(0, -.02, 0), lambda i, k=k: g.sole(k, i, .01, .10), .025) for k in 'LR']
 like('Close-Grip Barbell Curl', 'Close-Grip EZ-Bar Curl with Band', prop='ez', gear=band_curl)
-like('Banded Hamstring Stretch', 'On-Your-Back Quad Stretch', 'q hf.7', keys=[{'hfL': 86, 'kbL': 146, 'hrL': 80, 'haL': 12}, {'hfL': 84, 'kbL': 152, 'hrL': 80, 'haL': 12}], base={'u': (.30, -1, -.02), 'el': (1, 0, -.2), 'eb': 8, 'tw': 176}, gear=matf(-1.4, .5))
+like('Banded Hamstring Stretch', 'On-Your-Back Quad Stretch', 'q hf.7', keys=[{'hfL': 86, 'kbL': 146, 'hrL': 80, 'haL': 12}, {'hfL': 84, 'kbL': 152, 'hrL': 80, 'haL': 12}], base={'u': (.30, -1, -.02), 'el': (1, 0, -.2), 'eb': 8, 'tw': 176}, gear=matf(-1.4, .5), camera=(-1, .35, .5))
 def bench_back(g): h = g.at('hips', 0); g.box([0, (h[1] - .12) / 2, h[2] - .45], [.30, h[1] - .12, 1.1], BENCH_C, .02)
 ex('Flat Bench Leg Pull-In', 'co hf.8 ob.3', [dict(hf=48, kb=4, lean=-42), dict(hf=124, kb=116, lean=-38, bend=10)], 3.0, REP, {'hip': (0, .545, 0), 'ha': 2, 'ap': 30, 'h': (-.05, -.42, -.22), 'th': (0, 1, 0), 'el': (.6, .3, -1), 'nod': 6}, root='fix', leg='fk', arm='ik', rig='grip', gear=bench_back, camera=(1, .22, .5))
 
