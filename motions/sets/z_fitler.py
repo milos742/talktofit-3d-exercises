@@ -122,9 +122,9 @@ seq('Two-Arm Kettlebell Clean', 'g h.8 fd.6 tp.5 q.5 fa.4', [(0, dict(drop=.055,
 from sets.k_rows import down, ALTR
 from sets.q_mobility import rail
 like('Kettlebell Row', 'Alternating Kettlebell Row', keys=ALTR(down(56), (.13, -.20, .12)), times=ALT, seconds=5.2)
-like('Leg Swings (Front to Back)', 'Leg Lift', 'h g.5 ca.3', keys=[dict(hfL=0, kbL=6, apL=10), dict(hfL=-6, kbL=104, apL=24, lean=3)], times=(.05, .42, .56, .95), seconds=3.4, flow=False, soft=False)
+like('Leg Swings (Front to Back)', 'Leg Lift', 'h g.5 ca.3', keys=[dict(hfL=14, kbL=42, apL=0), dict(hfL=-6, kbL=104, apL=24, lean=3)], times=(.05, .42, .56, .95), seconds=3.4, flow=False, soft=False)
 like('Standing Cable Hip Abduction', 'Side Leg Raises', 'ab g.7', keys=[dict(haL=-2, side=0), dict(haL=40, side=-7, pside=-4)], base=dict(h=(.62, 1.06, .10)), gear=rail)
-like('Fire Hydrants', 'Hip Circles (prone)', 'ab hf.7 g.7', keys=[dict(haR=2, hfR=88), dict(haR=46, hfR=90, pturn=4), dict(haR=34, hfR=106, pturn=3), dict(haR=6, hfR=102), dict(haR=12, hfR=58)], times=[0, .22, .46, .68, .86], seconds=3.6, flow=True)
+like('Fire Hydrants', 'Hip Circles (prone)', 'ab hf.7 g.7', keys=[dict(haR=30, hfR=88), dict(haR=48, hfR=90, pturn=4), dict(haR=40, hfR=100, kbR=112, pturn=3), dict(haR=24, hfR=98, kbR=110), dict(haR=28, hfR=66)], times=[0, .22, .46, .68, .86], seconds=3.6, flow=True)
 like('Nordic Hamstring Curl', 'Glute Ham Raise', 'h g.6 ca.3 lb.3')
 like('Seated Calf Raise', 'Barbell Seated Calf Raise', 'ca', base=dict(h=(.22, .11, .31)), keys=[dict(fp=-16, h=(.22, -.10, .31)), dict(fp=32, h=(.22, .02, .31))], prop='bar-light', held=None)
 pushup('Single-Arm Push-Up', 'ch tr.9 fd.7 co.7 ob.5', wide=.11, low=.24, base=dict(ha=11), armL='fk', hand=dict(uL=(.35, -.75, -.55), elL=(-1, -.1, -.35), ebL=95, twL=90))
@@ -156,7 +156,7 @@ ROLLT = [(0, 0), (.06, 0), (.46, 1), (.54, 1), (.94, 0), (1, 0)]
 BEHIND = dict(hL=(-.20, .0, -.30), hR=(.20, .0, -.30), th=(0, 1, -.3), el=(.6, -1, -.3))
 SMR = dict(root='fix', leg='fk', lf='w', arm='ik', hand='w', rig='palm', camera=(1, .2, .55))
 ex('Hamstring-SMR', 'h', [dict(hip=(0, .25, .24), hL=(-.20, 0, .0), hR=(.20, 0, .0)), dict(hip=(0, .25, -.08), hL=(-.20, 0, -.32), hR=(.20, 0, -.32))], 5.0, ROLLT, {'lean': -30, 'hf': 88, 'kb': 4, 'ap': 20, 'ha': 3, 'nod': 6, **BEHIND}, gear=foam(.42), **SMR)
-ex('Calves-SMR', 'ca', [dict(hip=(0, .25, -.02), hL=(-.20, 0, -.26), hR=(.20, 0, -.26)), dict(hip=(0, .25, .18), hL=(-.20, 0, -.06), hR=(.20, 0, -.06))], 5.0, ROLLT, {'lean': -30, 'hf': 87, 'kb': 3, 'ap': 22, 'ha': 3, 'hfL': 74, 'nod': 6, **BEHIND}, gear=foam(.62), **SMR)
+ex('Calves-SMR', 'ca', [dict(hip=(0, .25, -.02), hL=(-.20, 0, -.26), hR=(.20, 0, -.26)), dict(hip=(0, .25, .18), hL=(-.20, 0, -.06), hR=(.20, 0, -.06))], 5.0, ROLLT, {'lean': -30, 'hf': 87, 'kb': 3, 'ap': 22, 'ha': 3, 'hfL': 82, 'nod': 6, **BEHIND}, gear=foam(.62), **SMR)
 
 FORE = lambda z: dict(hL=(-.13, .02, z), hR=(.13, .02, z))
 ex('Quadriceps-SMR', 'q', [dict(hip=(0, .25, .20), **FORE(.86)), dict(hip=(0, .25, -.04), **FORE(.62))], 5.0, ROLLT, {'lean': 76, 'hf': -86, 'kb': 6, 'ap': 30, 'ha': 3, 'nod': -14, 'th': (0, 1, 0), 'el': (.2, -1, -.4)}, gear=foam(-.20), **SMR)
@@ -166,9 +166,9 @@ from sets.q_mobility import CROOK
 def foamx(x, w=.46):
     def g_(g): g.fix(0, FOAM, FOAM, 0x3F5870, [x * g.S, FOAM / 2, -w / 2], [x * g.S, FOAM / 2, w / 2]); g.box([-.05, .006, .10], [1.75, .012, .75], BLUE, .005)
     return g_
-sidep('Iliotibial Tract-SMR', 'ab', [dict(pin=(.62, .15, 0)), dict(pin=(.36, .15, 0))], 5.0, ROLLT, base=dict(pside=82, **HIPS, **{k: v for k, v in HIPS.items() if False}), gear=foamx(-.20))
-sidep('Latissimus Dorsi-SMR', 'la', [dict(pin=(.62, .10, 0)), dict(pin=(.52, .10, 0))], 5.0, ROLLT, base=dict(pside=86, uL=(1, -.12, .05), elL=(1, -.1, 0), ebL=10, twL=90, uR=(.30, -1, .30), elR=(1, 0, -.5), ebR=40, twR=90), gear=foamx(-.78))
-ex('Lower Back-SMR', 'lb', [dict(hip=(0, .17, .02), lean=-58), dict(hip=(0, .17, -.06), lean=-64)], 5.0, ROLLT, {**CROOK, 'hf': 142, 'kb': 104, **CHEST, 'nod': 12}, root='fix', leg='fk', lf='w', af='c', gear=foam(-.17), camera=(1, .2, .5))
+sidep('Iliotibial Tract-SMR', 'ab', [dict(pin=(.62, .25, 0)), dict(pin=(.36, .25, 0))], 5.0, ROLLT, base=dict(pside=82, **HIPS, **{k: v for k, v in HIPS.items() if False}), gear=foamx(-.20))
+sidep('Latissimus Dorsi-SMR', 'la', [dict(pin=(.62, .26, 0)), dict(pin=(.52, .26, 0))], 5.0, ROLLT, base=dict(pside=86, uL=(1, -.12, .05), elL=(1, -.1, 0), ebL=10, twL=90, uR=(.30, -1, .30), elR=(1, 0, -.5), ebR=40, twR=90), gear=foamx(-.78))
+ex('Lower Back-SMR', 'lb', [dict(hip=(0, .17, .02), lean=-58), dict(hip=(0, .17, -.06), lean=-64)], 5.0, ROLLT, {**CROOK, 'hf': 142, 'kb': 104, **CHEST, 'nod': 12}, root='fix', leg='fk', lf='w', af='c', gear=foam(-.26), camera=(1, .2, .5))
 
 # --- floor stretches
 from sets.q_mobility import LYB, LYW
@@ -185,6 +185,71 @@ from sets.n_power import thrown, BH
 seq('Overhead Slam', 'la co.9 tr.6 sd.5 g.5 h.4', [(0, dict(drop=.01, lean=2, h=(-.055, -.10, .36))), (.18, dict(drop=-.012, lean=-6, fp=12, h=(-.05, .62, .08))), (.30, dict(drop=.10, lean=46, nod=-16, h=(-.055, -.38, .44))), (.40, dict(drop=.13, lean=52, nod=-18, h=(-.055, -.44, .40))), (.66, dict(drop=.15, lean=50, nod=-18, h=(-.055, -.46, .40))), (.84, dict(drop=.03, lean=10, h=(-.055, -.12, .38)))], 2.6, dict(fw=.105, fo=14, kn=(.3, 0, 1), **BH), arm='ik', root='bal', fast=True, gear=thrown((.33, .64), lambda g: V(0, .17, .62)), camera=(1, .16, .7))
 KH = lambda **m: {k.replace('h', 'hR', 1) if k == 'h' else k: v for k, v in m.items()}
 seq('Kettlebell Hang Clean', 'g h.8 fd.6 tp.5 q.5 fa.4 bi.3', [(0, dict(drop=.06, lean=50, hR=(-.06, -.52, -.22), nod=-14)), (.16, dict(drop=.01, lean=8, hR=(-.02, -.58, .20))), (.26, dict(drop=.0, lean=-2, hR=(.0, -.28, .28), elR=(.7, -.6, -.5))), (.36, dict(drop=.025, lean=0, hR=KR['h'], elR=KR['el'], thR=KR['th'])), (.56, dict(drop=.004, hR=KR['h'], elR=KR['el'], thR=KR['th'])), (.72, dict(drop=.0, lean=-2, hR=(.0, -.28, .28), elR=(.7, -.6, -.5))), (.86, dict(drop=.02, lean=14, hR=(-.02, -.56, .22)))], 3.6, {**KS, 'uL': (.55, -1, .05), 'elL': (.3, 0, -1), 'ebL': 14, 'twL': 72}, arm='ik', armL='fk', root='bal', prop='kettlebell-rack', held='R', load=.2, fast=True)
+
+# --- recumbent bike: the seat has a back, the crank is in front of the hips
+from sets.r_cardio import cycle, both, CR
+from sets.r_cardio import sin, cos
+def recumbent(name, sec, m='q g.8 h.7 ca.6'):
+    BB = V(0, .40, .40); HIP = (.60, -.30)
+    def f(p):
+        def ft(q): return dict(fz=float(BB[2] - .03 + CR * sin(q)), fy=float(BB[1] + CR * cos(q) + .014), fp=-30 + 12 * sin(q - .12))
+        out = both(ft(p), ft(p + .5)); out.update(hip=(0, HIP[0] + .004 * cos(2 * p), HIP[1]), lean=-30); return out
+    def g_(g):
+        S = g.S; bb = V(0, BB[1] * S, BB[2] * S); seat = V(0, (HIP[0] - .13) * S, (HIP[1] - .08) * S)
+        g.box(seat, [.40, .07, .40], DARK, .03); g.box(seat + V(0, .30, -.36), [.40, .58, .07], DARK, .03); g.beam([0, .05, seat[2] - .30], [0, .05, bb[2] + .10], .08); g.beam([0, .05, seat[2]], seat - V(0, .04, 0), .07)
+        g.beam([0, .05, bb[2] - .05], bb, .07); g.box([0, .03, bb[2] + .12], [.50, .06, .08]); g.box([0, .03, seat[2] - .30], [.50, .06, .08]); g.beam(seat + V(0, .30, -.36), seat + V(0, .62, -.36), .04)
+        for s in (-1, 1): g.beam(seat + V(s * .22, -.02, .04), seat + V(s * .32, .10, .16), .025); g.tube(seat + V(s * .32, .10, .10), seat + V(s * .32, .10, .24), .018, RUBBER)
+        g.fix(0, .24, .24, FRAME, bb - V(.03, 0, 0), bb + V(.03, 0, 0))
+        for s, k, q in ((-1, 'L', 0.), (1, 'R', .5)):
+            pd = lambda i, q=q, s=s: bb + V(s * .045, CR * S * cos(i / g.n + q), CR * S * sin(i / g.n + q)); g.move(1, .030, .018, STEEL, lambda i, s=s: bb + V(s * .045, 0, 0), pd); foot_ = lambda i, z, k=k: g.sole(k, i, .020, .045 + z); g.move(1, .10, .020, DARK, lambda i, w=foot_: w(i, -.04), lambda i, w=foot_: w(i, .045))
+    cycle(name, m, f, sec, base=dict(fw=.075, fo=3, kn=(.08, .2, 1), th=(0, 1, .1), el=(.3, -1, -.2), h=(.32, HIP[0] + .0, HIP[1] + .20), nod=-4), root='fix', arm='ik', hand='w', soft=True, rig='grip', gear=g_, camera=(1, .14, .45))
+recumbent('Recumbent Bike', .80)
+
+# --- Smith machine leg press: lying under the bar, the feet push it up
+def smith_feet(g):
+    mid = lambda i: (g.sole('L', i, .0, .06) + g.sole('R', i, .0, .06)) / 2 + V(0, .02, 0)
+    g.bars = np.array([mid(i) for i in range(g.n)]); g.live = (*g.live[:2], np.array(g.over(mid)))
+    smith(g); g.mat(-1.1, .8)
+ex('Smith Machine Leg Press', 'q g.8 h.4', [dict(hf=212, kb=104, ap=14), dict(hf=184, kb=14, ap=8)], 3.6, LOWER, {**LYB, 'u': (.55, -1, -.02), 'el': (1, 0, -.2), 'eb': 10, 'tw': 175, 'fw': .085}, **{**LYW, 'gear': smith_feet, 'camera': (.45, .5, 1)})
+
+# --- a kettlebell handed from one hand to the other: who holds it is given by the share of the loop
+def handoff(owner, r=.09):
+    def g_(g):
+        k = lambda i: owner((i / g.n) % 1); c = lambda i: g.grip(k(i), i) + V(0, -.16, 0)
+        g.move(2, 2 * r, 2 * r, 0x2B2F33, lambda i: c(i) - V(0, r, 0), lambda i: c(i) + V(0, r, 0))
+        g.rod(lambda i: g.grip(k(i), i) - g.across(k(i), i) * .06, lambda i: g.grip(k(i), i) + g.across(k(i), i) * .06, .013, 0x2B2F33)
+        for s_ in (-1, 1): g.rod(lambda i, s_=s_: g.grip(k(i), i) + g.across(k(i), i) * s_ * .06, lambda i, s_=s_: c(i) + g.across(k(i), i) * s_ * .07 + V(0, .06, 0), .013, 0x2B2F33)
+    return g_
+PASSB = dict(fw=.16, fo=20, kn=(.5, 0, 1), drop=.10, lean=58, nod=-14, th=(-1, 0, 0), el=(.6, -.6, -.3))
+MEET = lambda: dict(hL=(.03, -.56, -.06), hR=(.03, -.56, -.06))
+ex('Kettlebell Pass Between The Legs', 'g h.8 lb.6 co.5 fa.4', [MEET(), dict(hR=(.34, -.48, .22), hL=(.12, -.46, .26)), MEET(), dict(hL=(.34, -.48, .22), hR=(.12, -.46, .26))], 3.6, [0, .25, .5, .75], PASSB, flow=True, arm='ik', root='bal', rig='grip', gear=handoff(lambda t: 'L' if t < .5 else 'R'), camera=(.8, .16, 1))
+FRONT = lambda: dict(hL=(.06, -.50, .20), hR=(.06, -.50, .20))
+ex('Kettlebell Figure 8', 'g h.8 lb.6 co.6 ob.4 fa.4', [FRONT(), dict(hR=(.03, -.58, -.12), hL=(.16, -.44, .16)), dict(hR=(.30, -.50, -.02), hL=(.04, -.58, -.12)), FRONT(), dict(hL=(.03, -.58, -.12), hR=(.16, -.44, .16)), dict(hL=(.30, -.50, -.02), hR=(.04, -.58, -.12))], 4.8, [0, .16, .33, .5, .66, .83], PASSB, flow=True, arm='ik', root='bal', rig='grip', gear=handoff(lambda t: 'L' if t < .25 else 'R' if t < .75 else 'L'), camera=(.8, .16, 1))
+
+# --- sledgehammer onto a tyre, and a tyre flip
+TYRE = 0x222528
+def tyre_flat(z, d=1.0, t=.26):
+    def g_(g): g.fix(0, d, d, TYRE, [0, 0, z * g.S], [0, t, z * g.S]); g.fix(0, d * .45, d * .45, 0x3A3F44, [0, t - .005, z * g.S], [0, t + .002, z * g.S])
+    return g_
+def sledge(z):
+    def g_(g):
+        tyre_flat(z)(g); d = lambda i: unit(g.grip('R', i) - g.grip('L', i)); head = lambda i: g.grip('L', i) + d(i) * .80
+        g.rod(lambda i: g.grip('L', i) - d(i) * .05, head, .016, WOOD); g.move(0, .11, .11, DARK, lambda i: head(i) - g.across('L', i) * .0 - V(.09, 0, 0) * 0 + np.cross(d(i), V(1, 0, 0)) * .10, lambda i: head(i) - np.cross(d(i), V(1, 0, 0)) * .10)
+    return g_
+SL = dict(fzL=.20, fzR=-.16, fw=.11, fo=12, kn=(.3, 0, 1), th=(0, 1, 0), el=(.6, -.8, .2))
+ex('Sledgehammer Swings', 'co ob.8 la.7 sd.5 fa.6 g.4', [dict(drop=.10, lean=42, hL=(-.15, -.26, .26), hR=(-.15, -.40, .44)), dict(drop=.0, lean=0, twist=-30, hL=(-.32, .20, .10), hR=(.0, .40, .0)), dict(drop=-.01, lean=-6, hL=(-.16, .58, .08), hR=(-.16, .60, -.10)), dict(drop=.11, lean=44, hL=(-.15, -.26, .26), hR=(-.15, -.40, .44))], 2.4, [0, .30, .48, .70], {**SL}, flow=True, arm='ik', root='bal', rig='grip', fast=True, gear=sledge(.90), camera=(1, .16, .6))
+
+def flip_tyre(D=1.0, T=.30):
+    def g_(g):
+        mid = lambda i: (g.grip('L', i) + g.grip('R', i)) / 2
+        pz = mid(0)[2] + D + .02
+        ang = lambda i: float(np.clip(np.arctan2(mid(i)[1] - .03, pz - mid(i)[2]), 0, np.pi / 2))
+        def ends(i):
+            a = ang(i); edge = V(0, D * np.sin(a), pz - D * np.cos(a)); C = (edge + V(0, 0, pz)) / 2; n = V(0, np.cos(a), np.sin(a)); return C - n * T / 2 + n * 0, C + n * T / 2
+        g.move(0, D, D, TYRE, lambda i: ends(i)[0], lambda i: ends(i)[1])
+    return g_
+TF = dict(fw=.13, fo=16, kn=(.4, 0, 1), th=(0, 1, .3), el=(.6, -.8, -.2))
+ex('Tire Flip', 'g q.9 h.8 lb.7 ch.5 tr.5 sd.5 ca.4', [dict(drop=.30, lean=58, nod=-16, h=(.20, -.62, .34)), dict(drop=.16, lean=40, nod=-10, h=(.20, -.42, .38)), dict(drop=.06, lean=22, hip=(0, 0, .34), fzR=.40, h=(.20, -.10, .46)), dict(drop=.03, lean=26, hip=(0, 0, .50), fzR=.80, fzL=.40, h=(.18, .12, .62), el=(.3, -.5, -1))], 4.4, [0, .24, .42, .62], {**TF}, flow=True, arm='ik', root='bal', rig='palm', gear=flip_tyre(), camera=(1, .16, .6))
 
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
