@@ -619,6 +619,18 @@ like('Single-Arm Landmine Press', 'Landmine Single-Arm Overhead Hold', 'fd sd.6 
 ZS = keys_of('Zercher Squat')
 like('Zercher Squat', 'Barbell Zercher Hold', 'ub co.8 bi.6 q.3', keys=[ZS[0], {**ZS[0], 'lean': 3}], times=HOLD, seconds=4.0)
 
+# --- RepDB batch 17: pilates and the rest of the bodyweight moves
+dog('Pilates Leg Pull Front', 'co g.7 fd.6 tr.3', lambda p: [p, {**p, 'hfR': -18, 'kbR': 3, 'apR': 40}], times=REP, sec=3.0, at='tipL')
+ex('Pilates Leg Pull Back', 'g h.7 tr.5 co.6', [dict(hip=(0, .44, .20), lean=-70), dict(hip=(0, .45, .20), lean=-71, hfR=48, kbR=3, apR=30)], 3.0, REP, PLK, **{**REVK, 'legR': 'fk'})
+ex('Pilates Roll Down', 'co lb.5 hf.4', [dict(lean=-2, bend=0, nod=0), dict(lean=-44, bend=30, nod=24)], 5.0, SLOW, {**SITF, 'fw': .1, 'ft': (.12, -.02, .50), 'kn': (.3, 1, .2), **FWD}, **{**FLO, 'arm': 'fk', 'camera': (.7, .25, 1)})
+floor('Pilates Roll Over', 'co hf.7 lb.5', [dict(hf=110, lean=-90), dict(hf=280, lean=-158, nod=60)], 5.0, SLOW, {'u': (.20, -1, .05), 'el': (1, 0, 0), 'eb': 6, 'tw': 176, 'kb': 4, 'ap': 30, 'ha': 1}, **{**LEGF, **UPSD})
+fours('Glute Kickback Hold', 'g h.5 co.4', dict(hfR=-96, kbR=92, apR=10), dict(hfR=-100, kbR=94, apR=10), {}, at='kneeL')
+knl('Reverse Nordic Curl', 'q hf.5 co.4', dict(lean=0, hf=0, kb=92, ap=66), dict(lean=-44, hf=0, kb=136, ap=66), {'u': (.15, -.05, 1), 'el': (1, 0, 0), 'eb': 8, 'tw': 90}, sec=3.6, times=LOWER)
+PCW = lambda k: [k[0], k[1], {**k[0], 'h': (.13, 0, 0)}, {**k[1], 'h': (.13, 0, 0), 'el': (.35, .1, -1)}]
+pushup('Pushups (Close and Wide Hand Positions)', 'ch tr.8 fd.7 co.4', wide=.36, keys=PCW, times=[(0, 0), (.05, 0), (.22, 1), (.27, 1), (.45, 0), (.55, 2), (.72, 3), (.77, 3), (.95, 2), (1, 0)], sec=6.0)
+def straight_bar(g): y, z = g.grip('L', 0)[1] - .02, (g.grip('L', 0)[2] + g.grip('R', 0)[2]) / 2; g.tube([-.7, y, z], [.7, y, z], .02); [g.beam([s * .7, 0, z], [s * .7, y + .04, z], .07) for s in (-1, 1)]
+like('Parallel Bar Dips', 'Straight Bar Dips', 'ch tr.9 fd.7', base={'h': (.22, 1.20, .17), 'th': (-1, 0, 0), 'el': (.6, .1, -1)}, keys=[{'hip': (0, 1.27, -.02), 'lean': 10}, {'hip': (0, 1.00, -.16), 'lean': 42, 'hf': 14, 'nod': -6}], gear=straight_bar)
+
 def wrong(e, has):
     """The mistakes of the exercises in this file, most common first."""
     from mistakes import M, add, neck
