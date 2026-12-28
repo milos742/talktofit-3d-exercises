@@ -25,7 +25,7 @@ import numpy as np
 from body import V, X, Y, Z, unit, pitch, yaw, roll, rot, ease, around, two_bone, turn, cross, length
 
 SIDES = ((-1, 'L'), (1, 'R'))
-SIDED = dict(u=(.14, -1, .03), el=(.3, 0, -1), eb=9, tw=85, wr=0, h=(0, -.6, .1), th=(-1, 0, 0), hy=0, sh=(0, 0, 0),
+SIDED = dict(u=(.14, -1, .03), el=(.3, 0, -1), eb=9, tw=85, wr=0, h=(0, -.6, .1), th=(-1, 0, 0), hy=0, hp=0, sh=(0, 0, 0),
              fw=.072, fo=9, fz=0, fy=0, fp=0, kn=(.12, 0, 1), hf=0, ha=2, hr=0, kb=5, ap=0, ar=0, ft=(.12, -.8, 0), hw=(.19, 0, .3), fl=0, sw=0)
 ONE = dict(lean=0, bend=0, side=0, twist=0, pside=0, pturn=0, turn=0, nod=0, look=0, tilt=0, drop=.004, hip=(0, 0, 0), bar=(0, 0), gw=.14, bz=.0, pin=(0, 0, 0), floor=0)
 AIM = {'u', 'el', 'th', 'kn'}
@@ -220,7 +220,7 @@ class Flow:
             if mode == 'head':      # the palm lies on the side of the head, the fingers point back
                 Q = H @ around(k, unit(V(0, -.76, -.65)), b)(unit(V(-sd * .30, .62, -.73))); out['hands'][k] = (waist + C @ (b.p['neck'] - b.p['waist']) + H @ (V(*self.heads[k]) * V(sd, 1, 1) * S), (lambda Q: lambda a: Q)(Q), el); continue
             if mode == 'flat':
-                h = g('h', k); Q = around(k, V(-sd, 0, 0), b)(V(0, 0, 1)); Q = Yw @ yaw(sd * -g('hy', k)) @ Q; q0 = b.lay(k, Q, 0, 0)[1]
+                h = g('h', k); Q = around(k, V(-sd, 0, 0), b)(V(0, 0, 1)); Q = Yw @ yaw(sd * -g('hy', k)) @ pitch(-g('hp', k)) @ Q; q0 = b.lay(k, Q, 0, 0)[1] * max(0., np.cos(np.radians(g('hp', k))))      # hp: tip the flat hand up onto a wall (or a shin)
                 x = Yw @ V(sd * h[0], 0, h[2]) * S; out['hands'][k] = (V(x[0], q0 + h[1] * S, x[2]), (lambda Q: lambda a: Q)(Q), el); continue
             if mode == 'mix':
                 f_ = float(np.clip(g('fl', k), 0, 1)); reach = (b.arm + np.linalg.norm(b.grip[k])) * .97; d = A @ (V(*g('h', k)) * V(sd, 1, 1) * S); at = sh + d * min(1, reach / np.linalg.norm(d)); q = around(k, m(g('th', k)), b); w_ = g('hw', k); w_ = V(sd * w_[0], w_[1], w_[2]) * S
