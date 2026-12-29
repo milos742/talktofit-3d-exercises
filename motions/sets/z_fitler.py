@@ -274,7 +274,6 @@ from sets.k_rows import KN
 def keys_of(name): return [dict(k) for k in next(e for e in ALL if e['name'] == name)['spec']['keys']]
 def with_(name, extra):
     old = next(e for e in ALL if e['name'] == name)['gear']; return lambda g: (old(g) if old else 0, extra(g))
-like('Barbell Curl', 'EZ-Bar Curl', prop='ez')
 like('Close-Grip Barbell Curl', 'Close-Grip EZ Bar Curl', prop='ez')
 like('Dumbbell Curl', 'Standing Dumbbell Reverse Curl', 'fa bi.7', each=dict(tw=176))
 like('Dumbbell Standing Single Arm Curl', 'One Arm Kettlebell Bicep Curl', prop='kettlebell')
