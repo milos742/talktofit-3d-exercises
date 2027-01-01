@@ -70,22 +70,22 @@ def crawl(d):
     return k
 ex('Bear Crawl', 'co fd.8 q.8 tr.5 g.4', crawl(0), 1.9, None, {'lean': 93, 'hip': (0, .475, .02), 'fw': .075, 'fo': 3, 'fp': 58, 'kn': (.1, -.2, 1), 'el': (.6, .1, -.8), 'nod': -14}, root='fix', arm='flat', flow=True, lift=0, camera=(1, .24, .55))
 # --- on the side: head to -x
-SP = dict(uL=(0, -1, 0), elL=(0, 0, -1), ebL=90, twL=180, ha=0, hf=0, kb=3, ap=8, pin=(.62, .098, 0)); SPK = dict(root='pin', at='ankleL', leg='fk', camera=(.25, .22, 1), gear=lambda g: g.box([-.05, .006, .10], [1.75, .012, .75], BLUE, .005)); TILT = 75.4
+SP = dict(uL=(0, -1, 0), elL=(0, 0, -1), ebL=90, twL=180, ha=0, hf=0, kb=3, ap=8, pin=(.62, .098, 0)); SPK = dict(ground=[('fore1L', 'pside', None, 0)], root='pin', at='ankleL', leg='fk', camera=(.25, .22, 1), gear=lambda g: g.box([-.05, .006, .10], [1.75, .012, .75], BLUE, .005)); TILT = 75.4
 HIPR = dict(uR=(.62, -1, -.35), elR=(1, 0, -.5), ebR=92, twR=120)
 def sidep(name, m, keys, sec=4.0, times=HOLD, base={}, **kw): ex(name, m, keys, sec, times, {'pside': TILT, **SP, **base}, **{**SPK, **kw})
 HIPT = dict(uR=(.55, -1, .05), elR=(1, .2, .3), ebR=88, twR=130)       # in the axes of the trunk
 sidep('Elbow Side Plank', 'ob co.9 g.4 ab.5', [dict(), dict(side=-1.5)], base=dict(uR=(.0, 1, .02), elR=(1, 0, -.2), ebR=5, twR=90)); UPARM = dict(uR=(.0, 1, .02), elR=(1, 0, -.2), ebR=5, twR=90)
-sidep('Dumbbell Side Plank', 'ob co.9 sd.4 ab.5 g.4', [dict(), dict(side=-1.5)], base=UPARM, prop='dumbbell', held='R'); sidep('Side Plank Lateral Raise', 'ob co.9 sd.8 ab.5', [dict(uR=(.95, -.22, .22), elR=(0, .3, -1)), dict(uR=(.04, 1, .10), elR=(.3, 0, -1))], 3.2, REP, dict(ebR=8, twR=92), prop='dumbbell-small', held='R')
+sidep('Dumbbell Side Plank', 'ob co.9 sd.4 ab.5 g.4', [dict(), dict(side=-1.5)], base=UPARM, prop='dumbbell', held='R'); sidep('Side Plank Lateral Raise', 'ob co.9 sd.8 ab.5', [dict(uR=(.95, -.22, .34), elR=(0, .3, -1)), dict(uR=(.04, 1, .10), elR=(.3, 0, -1))], 3.2, REP, dict(ebR=8, twR=92), prop='dumbbell-small', held='R')
 def copen(g): q = g.at('ankleR'); (g.slab([q[0] + .02, q[1] - .055, 0], UP_, (.42, 1.0, .08)), [(g.beam([q[0] + .02, 0, z], [q[0] + .02, q[1] - .12, z], .06), g.box([q[0] + .02, .02, z], [.42, .04, .06])) for z in (-.36, .36)])
-ex('Copenhagen Plank', 'ad ob.8 co.7 g.3', [dict(pside=95, side=-21, haL=2, haR=-2), dict(pside=87, side=0, haL=1, haR=1)], 3.6, REP, {**SP, 'pin': (.64, .575, 0), 'hfL': 30, 'kbL': 60, **{**UPARM}}, root='pin', at='ankleR', leg='fk', camera=(.25, .22, 1), gear=copen)
+ex('Copenhagen Plank', 'ad ob.8 co.7 g.3', [dict(pside=95, side=-21, haL=2, haR=-2), dict(pside=87, side=0, haL=1, haR=1)], 3.6, REP, {**SP, 'pin': (.64, .575, 0), 'hfL': 30, 'kbL': 60, **{**UPARM}}, root='pin', at='ankleR', leg='fk', camera=(.25, .22, 1), gear=copen, ground=[('fore1L', 'pside', None, 0)])
 # --- hanging and on the bars
 def hang(name, m, hi, lo={}, sec=3.2, base={}, gear=rack, **kw): ex(name, m, [dict(hf=-2, kb=8, bar=(.75, 0), lean=-1, **lo), {'bar': (.74, .06), 'lean': -8, **hi}], sec, REP, {'pin': (0, H, 0), 'gw': .165, 'th': OV, 'el': (1, -.7, -.1), 'ha': 2, 'ap': 26, **base}, arm='bar', barf='sh', root='pin', at='hands', leg='fk', rig='grip', gear=gear, camera=(1, .10, .8), **kw)
-hang('Hanging Knee Raises', 'co hf.8 fa.3', dict(hf=112, kb=112, bend=14)); hang('Hanging Leg Raise', 'co hf.9 fa.3', dict(hf=94, kb=6, bend=8, lean=-12)); hang('Toes-to-Bar', 'co hf.9 la.5 fa.4', dict(hf=140, kb=4, bend=24, lean=-40, bar=(.60, .30), nod=8), sec=3.4)
+hang('Hanging Knee Raises', 'co hf.8 fa.3', dict(hf=112, kb=112, bend=14, bar=(.73, .15))); hang('Hanging Leg Raise', 'co hf.9 fa.3', dict(hf=94, kb=6, bend=8, lean=-9, bar=(.71, .23))); hang('Toes-to-Bar', 'co hf.9 la.5 fa.4', dict(hf=140, kb=4, bend=24, lean=-40, bar=(.60, .30), nod=8), sec=3.4)
 UPB = dict(hip=(0, 1.300, 0), lean=1)
 def dipk(name, m, hi, base={}, sec=3.0, times=REP, gear=bars, **kw): ex(name, m, [{**UPB, 'hf': -2, 'kb': 8}, {**UPB, 'lean': -4, **hi}] if times is REP else [{**UPB, **hi}, {**UPB, **hi, 'lean': 2}], sec, times, {**DIP, 'ap': 26, **base}, **{**DK, 'gear': gear, **kw})
-dipk('Dip Bar Knee Raise', 'co hf.8 tr.3', dict(hf=106, kb=108, bend=12)); 
+dipk('Dip Bar Knee Raise', 'co hf.8 tr.3', dict(hip=(0, 1.295, -.09), hf=106, kb=108, bend=12, lean=-1)); 
 def feet_db(g): bars(g); f = lambda i: (g.sole('L', i, -.03, .06) + g.sole('R', i, -.03, .06)) / 2; u = lambda i: g.M[i][g.J.index('footL')][:, :3] @ Y; [g.move(0, .115, .115, RUBBER, lambda i, s=s: f(i) + u(i) * s * .075, lambda i, s=s: f(i) + u(i) * s * .145) for s in (-1, 1)]; g.rod(lambda i: f(i) - u(i) * .08, lambda i: f(i) + u(i) * .08, .016)
-dipk('Weighted Parallel Bar Straight Leg Raise', 'co hf q.4 tr.3', dict(hf=92, kb=5, bend=6), gear=feet_db); dipk('L-Sit Hold Parallel Bars', 'co hf.9 q.5 tr.4', dict(hf=90, kb=4), times=HOLD, sec=4.0)
+dipk('Weighted Parallel Bar Straight Leg Raise', 'co hf q.4 tr.3', dict(hip=(0, 1.285, -.15), hf=92, kb=5, bend=6, lean=2), gear=feet_db); dipk('L-Sit Hold Parallel Bars', 'co hf.9 q.5 tr.4', dict(hip=(0, 1.28, -.12), hf=90, kb=4), times=HOLD, sec=4.0)
 def captain(g):
     b = g.pad(('chest', 'pelvis'), Z, (.32, .72, .08), centre=g.at('waist') + V(0, .12, 0)); z = b[2] - .10; g.beam([0, .03, z], [0, b[1] + .40, z], .08)
     for s, k in SIDES_:
