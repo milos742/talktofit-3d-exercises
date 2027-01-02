@@ -4,7 +4,7 @@
 
 # TalktoFit 3D Exercises
 
-684 exercises in 3D, on a male and a female body, with players for the web, iPhone and Android.
+685 exercises in 3D, on a male and a female body, with players for the web, iPhone and Android.
 
 **[Try it in your browser](https://cihataykas.github.io/talktofit-3d-exercises/)**
 
@@ -20,7 +20,7 @@ Turn the body, slow it down, look at one muscle, or switch between the correct f
 
 Every movement is [written as code](motions), without videos or motion capture. [PROVENANCE.md](PROVENANCE.md) says where each part comes from. Made for [TalktoFit](https://talktofit.app), a workout app for iPhone.
 
-**Türkçe:** Erkek ve kadın modelde 684 egzersiz, web, iPhone ve Android oynatıcılarıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur, her hareket canlı çizilir.
+**Türkçe:** Erkek ve kadın modelde 685 egzersiz, web, iPhone ve Android oynatıcılarıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur, her hareket canlı çizilir.
 
 ## Run it
 
@@ -45,12 +45,14 @@ await player.load('barbell-bench-press', 'female', [1, 0.4, 0.4])
 
 player.speed = 0.5
 player.select(1)                                      // only the first muscle
-player.compare({ id: 'flare', region: 'elbows' })        // show a mistake
+player.compare({ id: 'flare', region: 'elbows' })        // show a mistake, with arrows to the right place
 player.compare({ id: 'flare', region: 'elbows' }, false) // the same view with good form
 player.compare(null)                                   // back to the whole body
 ```
 
 The numbers in `load` are the `share` of each muscle in [`catalog.json`](data/catalog.json).
+
+The arrows are worked out from the two forms, so every exercise has them. `new ExercisePlayer(canvas, { data, arrows: false })` leaves them out, and `player.arrows = true` or `false` changes it at any time. `player.setArrowStyle({ color: '#ff8a00', edge: '#000', opacity: 0.9 })` gives them another look; `arrowStyle` in the options does the same from the start.
 
 ## Use it in an iPhone app
 
@@ -71,7 +73,7 @@ You do not have to ship everything. A clip needs its own file, its rig, its skin
 
 ## Use it in an Android app
 
-It needs Android 12 and OpenGL ES 3, and no 3D library. Download `exercise-player.aar` from the [latest release](https://github.com/cihataykas/talktofit-3d-exercises/releases/latest) into `libs` and add it to your app, which has to use Jetpack Compose. Then copy the `data` folder into `src/main/assets`.
+It needs Android 10 and OpenGL ES 3, and no 3D library. Download `exercise-player.aar` from the [latest release](https://github.com/cihataykas/talktofit-3d-exercises/releases/latest) into `libs` and add it to your app, which has to use Jetpack Compose. Then copy the `data` folder into `src/main/assets`.
 
 ```kotlin
 // build.gradle.kts

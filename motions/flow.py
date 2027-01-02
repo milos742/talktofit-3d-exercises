@@ -8,6 +8,7 @@ Root    bal: height from `drop` (share of height below standing), weight over th
         fix: hips at `hip`      pin: a named point stays at `pin`      rest: the lowest skin of `on` lies at `floor`
         sit: the skin lies against the pads of a machine. sit=[(names of the skin, f(sw, p) -> point on the pad, way out of it)], or a point of the body
              that is held at a value: (name, f -> point, direction). still=True keeps the hips of the first pose
+Ground  ground=[(part, name, which, height)]: `name` is changed on every body until the lowest skin of the part is at this height, see `ground`
 Legs    plant: fw half width (share of height), fo toes out, fz forward, fy up, fp heel up (+) or toes up (-), kn knee direction
         follow: ankle at ft (out, up, forward) from the hips, knee towards kn, the foot in line with the shin
         on: the foot is on a machine. step(k, sw, p) gives the middle of the sole, the way out of the plate, and where the toes point
@@ -146,6 +147,26 @@ def settle(b, spec):
         keys[j]['drop'] = d
     return {**spec, 'keys': keys}
 
+def ground(b, spec):
+    """ground=[(part, name, which, height)]: the value of that name (its place `which` for a direction or a point) is found in every key so that the lowest
+    skin of the part is at the height, in m, whatever the build of the body. A fifth entry names the only keys it is for: a mistake may leave the floor there."""
+    wanted = spec['modes'].get('ground')
+    if not wanted: return spec
+    keys = [dict(k) for k in spec['keys']]; modes = {k: v for k, v in spec['modes'].items() if k != 'ground'}
+    for part, name, which, y, *only in wanted:
+        for j in (only[0] if only else range(len(keys))):
+            all_ = {**spec['base'], **keys[j]}; names = [name] if name in all_ or name + 'L' not in all_ else [name + 'L', name + 'R']; start = all_.get(names[0], 0)
+            put = lambda v: v if which is None else tuple(v if n == which else x for n, x in enumerate(start)); skin = skin_part(b, (part,), 1)
+            def height(v): keys[j].update({n: put(v) for n in names}); return skin.pose(Flow(b, {**spec, 'keys': [keys[j]], 'times': [0], 'flow': True, 'modes': modes}, 1).run()[0][0])[:, 1].min() - y
+            v0 = start if which is None else start[which]; h0 = height(v0)
+            if abs(h0) < 4e-3: continue
+            v1 = v0 + (2. if which is None else .04); h1 = height(v1)
+            for _ in range(8):
+                if abs(h1) < 5e-4 or abs(h1 - h0) < 1e-6: break
+                v0, h0, v1 = v1, h1, v1 - h1 * (v1 - v0) / (h1 - h0); h1 = height(v1)
+            assert abs(h1) < 3e-3, f'{part} does not reach the floor by {name}: {h1 * 1000:.0f} mm'
+    return {**spec, 'keys': keys}
+
 class Flow:
     """One exercise on one body."""
     def __init__(self, b, spec, n):
@@ -154,7 +175,7 @@ class Flow:
             fixed = lambda k: {q: (real({q: v})[q] if q in spec['modes']['real'] else v) for q, v in k.items()}; spec = {**spec, 'base': fixed(spec['base']), 'keys': [fixed(k) for k in spec['keys']]}
         if 'own' in spec['modes']: spec = {**spec, 'base': {**spec['base'], **spec['modes']['own'](b.h / 1.82)}}      # what depends on the size of the body
         self.heads = {k: spec['base'].get('hd' + k, spec['base'].get('hd')) for k in 'LR'}; spec = {**spec, 'base': {k: v for k, v in spec['base'].items() if k[:2] != 'hd'}}
-        spec = settle(b, spec)
+        spec = ground(b, settle(b, spec))
         if spec['modes'].get('barf') == 'press':      # a negative distance is measured from the skin of the chest
             S = b.h / 1.82; spec = {**spec, 'keys': [{**k, 'bar': (k['bar'][0], (chest_front(b, k['bar'][0] * S) + .0135) / S - k['bar'][1])} if 'bar' in k and k['bar'][1] < 0 else k for k in spec['keys']]}
         self.b, self.spec, self.n = b, spec, n; self.S = b.h / 1.82
@@ -403,7 +424,24 @@ class Flow:
         if not hasattr(self, 'joined'): self.joined = self.arm['L'] == self.arm['R'] == 'ik' and all(np.allclose(p['hL'], p['hR']) for p in self.P) and min(np.linalg.norm(w['gripL'] - w['gripR']) for w in Ws) < .17
         return self.joined
 
+    def apart(self, out, prop, held):
+        """apart=True: two weights side by side may touch and no more, whatever the width of the shoulders. A hand whose weight would go over the middle is moved out."""
+        J = self.b.rig.joints; n = self.n; w0 = max(2, n // 16); ker = np.hanning(2 * w0 + 3)[1:-1]; ker /= ker.sum()
+        for _ in range(8):
+            Ms = out[0]; need = np.zeros((n, 2))
+            for j, (sd, k) in enumerate(SIDES):
+                G = Ms[:, J.index('grip' + k)]; need[:, j] = [.002 - (sd * (prop @ g[:, :3].T + g[:, 3])[:, 0]).min() for g in G] if k in held else 0.
+            need = np.maximum(need, 0)
+            if need.max() < .001: break
+            top = np.max([np.roll(need, i, 0) for i in range(-w0, w0 + 1)], 0); smooth = sum(ker[i + w0] * np.roll(top, i, 0) for i in range(-w0, w0 + 1))
+            add = np.zeros((n, 2, 3)); add[:, :, 0] = smooth * [sd for sd, _ in SIDES]; self.push = add if self.push is None else self.push + add; out = self.run()
+        return out
+
     def clear_run(self, prop=None, held=(), two=False, more=None):
+        out = self.clear_all(prop, held, two, more)
+        return self.apart(out, prop, held) if self.g.get('apart') and prop is not None and held else out
+
+    def clear_all(self, prop=None, held=(), two=False, more=None):
         """clear_near, and where that leaves something inside the body, clear_far. more(Ms, Ws, bars) gives what else hangs on the hands."""
         Ms, Ws, bars = self.clear_near(prop, held, two); free = [k for k in 'LR' if self.arm[k] not in ('flat', 'on', 'head')]
         if not free or self.g.get('touch'): return Ms, Ws, bars

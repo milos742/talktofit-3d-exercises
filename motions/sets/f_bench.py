@@ -1,5 +1,7 @@
 """Everything on a bench: presses, flies, pullovers and extensions."""
 from lib import *
+from body import around
+from flow import chest_front
 from sets.a_squat import smith, UP_, SIDES_
 from gear import FRAME, STEEL, PAD, DARK, RUBBER, WOOD, BAND, STRAP, BLUE
 CH = 'ch fd.6 tr.6'; INC = 'ch.9 fd.8 tr.6'
@@ -21,23 +23,23 @@ bar_press('JM Press', 'tr ch.5 fd.4', gw=.125, keys=[dict(bar=(-.06, .62), el=(.
 # on the floor
 def on_floor(y=.115): return {'hip': (0, .155, -.40), 'fz': .10, 'fw': .10, 'kn': (.2, 1, 0), 'lean': -90, 'bend': 0, 'nod': 8}
 FM = lambda g: g.mat(-1.15, .30)
-bar_press('Barbell Floor Press', 'tr ch.9 fd.5', keys=[dict(bar=(-.04, .62), el=(1, -.6, -.2)), dict(bar=(-.13, .27), el=(.75, -.7, -.35))], gw=.20, floor=on_floor(), gear=FM)
+bar_press('Barbell Floor Press', 'tr ch.9 fd.5', keys=[dict(bar=(-.04, .62), el=(1, -.6, -.2)), dict(bar=(-.165, .27), el=(.75, -.7, -.35))], gw=.20, floor=on_floor(), gear=FM, ground=[('upperL', 'bar', 1, -.004, (1,))])
 # dumbbells and kettlebells
 IN, NEU = (-1, 0, 0), (-.25, 1, 0)
 def db_press(name, m, a=0, th=IN, low=(.235, -.12, .11), top=None, el=(.8, -.6, -.6), prop='dumbbell', floor=None, held='LR', gear=None, keys=None, sec=3.4, **kw):
     ex(name, m, keys or [dict(h=top or (.02, *over(a, .02, .64)), el=(1, -.6, -.2)), dict(h=low, el=el)], sec, PRESS, {**lying(a), 'th': th, **(floor or {})}, prop=prop, held=held, arm='ik', gear=gear or (lambda g: g.bench(False)), **{**LIE(a), **kw})
 db_press('Dumbbell Bench Press', CH); db_press('Dumbbell Incline Bench Press', INC, 30, low=(.235, -.09, .11)); db_press('Dumbbell Decline Bench Press', 'ch tr.6 fd.4', -18)
 db_press('Neutral-Grip Dumbbell Bench Press', 'ch tr.8 fd.6', th=NEU, low=(.10, -.20, .10), el=(.35, -1, -.6)); db_press('Dumbbell Neutral High Incline Bench Press', 'fd ch.8 tr.6', 50, th=NEU, low=(.12, -.09, .12), top=(.02, *over(50, .09, .60)), el=(.4, -1, -.5))
-db_press('Floor Press', 'tr ch.9 fd.5', low=(.21, -.12, .265), el=(.75, -.65, -.3), floor=on_floor(), gear=FM)
+db_press('Floor Press', 'tr ch.9 fd.5', low=(.21, -.12, .265), el=(.75, -.65, -.3), floor=on_floor(), gear=FM, ground=[('upperL', 'h', 2, -.004, (1,))])
 db_press('Dumbbell Single Arm Chest Press', CH + ' co.3', keys=[dict(hL=(.02, -.02, .64), el=(1, -.6, -.2)), dict(hL=(.235, -.12, .11), el=(.8, -.6, -.6))], held='L', floor={'uR': (.55, -1, .25), 'elR': (1, 0, -.4), 'ebR': 100, 'twR': 100}, armR='fk')
-db_press('Kettlebell Bench Press', CH, prop='kettlebell-rack', th=(-.8, .6, 0)); db_press('Kettlebell Incline Bench Press', INC, 30, prop='kettlebell-rack', th=(-.8, .6, 0), low=(.22, -.09, .11)); db_press('Kettlebell Floor Press', 'tr ch.9 fd.5', prop='kettlebell-rack', th=(-.8, .6, 0), low=(.20, -.12, .265), el=(.75, -.65, -.3), floor=on_floor(), gear=FM)
+db_press('Kettlebell Bench Press', CH, prop='kettlebell-rack', th=(-.8, .6, 0)); db_press('Kettlebell Incline Bench Press', INC, 30, prop='kettlebell-rack', th=(-.8, .6, 0), low=(.22, -.09, .11)); db_press('Kettlebell Floor Press', 'tr ch.9 fd.5', prop='kettlebell-rack', th=(-.8, .6, 0), low=(.20, -.12, .265), el=(.75, -.65, -.3), floor=on_floor(), gear=FM, ground=[('upperL', 'h', 2, -.004, (1,))])
 # flies
 FLY = [dict(u=(.05, -.04, 1), el=(1, -.15, 0), eb=16, tw=4), dict(u=(1, -.14, -.04), el=(0, -.25, -1), eb=32, tw=4)]
 def level(a, v):
     """A direction given for a flat bench that stays the same in the room on a bench at `a` degrees."""
     return v[0], *over(a, -v[1], v[2])
 def fly(name, m='ch fd.5 bi.25', a=0, keys=FLY, **kw): ex(name, m, [{**k, 'u': level(a, k['u']), 'el': level(a, k['el'])} for k in keys], 3.8, PRESS, lying(a), **{'prop': 'dumbbell', 'held': 'LR', 'gear': lambda g: g.bench(False), **LIE(a), **kw})
-fly('Dumbbell Chest Fly'); fly('Dumbbell Incline Chest Fly', a=30); fly('Dumbbell Decline Chest Fly', a=-18); fly('Incline Dumbbell Fly with Twist', a=30, keys=[dict(u=(.03, -.05, 1), el=(1, -.15, 0), eb=16, tw=82), FLY[1]])
+fly('Dumbbell Chest Fly', apart=True); fly('Dumbbell Incline Chest Fly', a=30, apart=True); fly('Dumbbell Decline Chest Fly', a=-18, apart=True); fly('Incline Dumbbell Fly with Twist', a=30, apart=True, keys=[dict(u=(.03, -.05, 1), el=(1, -.15, 0), eb=16, tw=82), FLY[1]])
 def cables(y=.22, bench=True, x=1.10, z=None):
     def g_(g):
         bench and g.bench(False); z_ = g.at('shoulderR')[2] if z is None else z
@@ -55,4 +57,10 @@ ex('Band Pullover', 'la co.4 tr.4', [dict(u=(.0, 1, .02), el=(1, .2, -.4)), dict
 # elbows
 def skull(name, tw, prop, a=0, held=None, u=(.0, .20, 1), eb=104, **kw): ex(name, 'tr', [dict(eb=8), dict(eb=eb)], 3.4, PRESS, {**lying(a), 'u': u, 'el': (.10, -1, .1), 'tw': tw}, prop=prop, held=held, gear=lambda g: g.bench(False), **{**LIE(a), **kw})
 skull('Barbell Skullcrusher', 172, 'bar-light'); skull('EZ Bar Skullcrusher', 158, 'ez'); skull('Dumbbell Skullcrusher', 90, 'dumbbell', held='LR', eb=112); skull('Dumbbell Decline Skullcrusher', 90, 'dumbbell', -18, held='LR', eb=112)
-ex('Tate Press', 'tr ch.4', [dict(u=(.10, -.10, 1), el=(1, -.3, 0), eb=10, tw=100), dict(u=(.42, -.24, 1), el=(1, -.2, -.3), eb=122, tw=100)], 3.4, PRESS, lying(0), prop='dumbbell', held='LR', gear=lambda g: g.bench(False), **LIE())
+def tate_arm(f, k, sd, sh, p, A):
+    """h: how far the fist is from the midline (in metres, whatever the width of the shoulders), then up and forward from the shoulder.
+    The dumbbells are 24 cm long and stay side by side: their heads may touch and no more, so neither hand can go past the middle."""
+    out, up, fwd = p['h' + k]; th = p['th' + k]; low = chest_front(f.b, up * f.S) + .122      # the chest stops the dumbbells, which is sooner on a chest that is deep for its height
+    at = sh + A @ V(0, up * f.S, max(fwd * f.S, low)); at[0] = sd * out
+    return at, around(k, unit(A @ V(sd * th[0], th[1], th[2])), f.b), unit(A @ (V(*p['el' + k]) * V(sd, 1, 1)))
+ex('Tate Press', 'tr ch.4', [dict(h=(.126, -.02, .60), th=(-1, 0, 0), el=(1, -.3, 0)), dict(h=(.152, -.09, .325), th=(-.82, 0, -.57), el=(1, -.25, -.15))], 3.4, PRESS, lying(0), prop='dumbbell', held='LR', arm='own', own_arm=tate_arm, asis=True, touch=True, gear=lambda g: g.bench(False), **LIE())

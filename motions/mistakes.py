@@ -7,7 +7,7 @@ movement starts).
 import re
 import numpy as np
 from body import V, unit
-from flow import AIM, ONE, SIDED, settle, spread
+from flow import AIM, ONE, SIDED, ground, settle, spread
 
 LR = ('L', 'R')
 num = lambda v: np.asarray(v, float)
@@ -62,7 +62,7 @@ def top(**d): return lambda K, w: add(1, 0, **d)(K, (1 - bent_over(K)) ** 2)
 
 def expand(b, spec):
     """The key poses of an exercise with every angle and place written out."""
-    m = spec['modes']; base = {**spec['base'], **(m['own'](b.h / 1.82) if 'own' in m else {})}; spec = settle(b, {**spec, 'base': base})
+    m = spec['modes']; base = {**spec['base'], **(m['own'](b.h / 1.82) if 'own' in m else {})}; spec = ground(b, settle(b, {**spec, 'base': base}))
     all_ = {k + s: v for k, v in SIDED.items() for s in LR}; return [{**all_, **ONE, **spread(base), **spread(k)} for k in spec['keys']]
 
 def effort(spec):
@@ -79,7 +79,7 @@ def part(o, k, amount):
 
 def spoil(b, e, mistake, amount=1.):
     """The description of the exercise with this mistake, or with only part of it."""
-    s = e['spec']; K = expand(b, s); K0 = [dict(k) for k in expand(b, s)]; w = effort(s); modes = {k: v for k, v in s['modes'].items() if k not in ('own', 'fit')}; opts = {}
+    s = e['spec']; K = expand(b, s); K0 = [dict(k) for k in expand(b, s)]; w = effort(s); modes = {k: v for k, v in s['modes'].items() if k not in ('own', 'fit')}; opts = {}; modes['ground'] = [q for q in modes.get('ground', []) if len(q) < 5]
     for c in mistake[4]:
         if isinstance(c, dict): opts.update(c)
         else: c(K, w)
@@ -192,7 +192,8 @@ def of(e):
         lying = m.get('root') == 'sit' and legs != 'on' and lean < -80
         lift = [M('hips', 'Hips come off the bench', 'hips', 'side', add(1, .5, lean=-13, bend=6, nod=9), dict(lone='chest'))] if lying else []
         if has('fly'): return [bent(50 if not has('twist') else 34, 'Elbows bend into a press'), far('Arms go too low', 'shoulders', 1.28), *lift][:3]
-        if has('skullcrusher', 'tate', 'jm-press'): return ([M('wide', 'Elbows spread apart', 'elbows', 'home', add(1, .8, u=(.42, 0, 0), el=(.8, 0, 0)))] if arm == 'fk' else [flare(start=.8)]) + [half('Only half of the way', 'elbows', .5, 'side'), *lift][:2]
+        if has('tate'): return [M('wide', 'Elbows spread apart', 'elbows', 'home', add(1, .6, h=(.085, 0, 0)), put(1, .6, el=(1, .45, .1))), half('Only half of the way', 'elbows', .5, 'side'), *lift]
+        if has('skullcrusher', 'jm-press'): return ([M('wide', 'Elbows spread apart', 'elbows', 'home', add(1, .8, u=(.42, 0, 0), el=(.8, 0, 0)))] if arm == 'fk' else [flare(start=.8)]) + [half('Only half of the way', 'elbows', .5, 'side'), *lift]
         if has('pullover'): return [M('arch', 'Ribs lift and the back arches', 'back', 'side', add(1, .1, lean=20, bend=-31, nod=4)), half('Only half of the way', 'shoulders', .5, 'side'), TEMPO]
         return [flare(el=(1, .05, .15), amount=.9 if arm == 'bar' and not has('close') else .5), half('Only half of the way down', 'chest', .48, 'side'), *lift]
     if set_ == 'g_push':

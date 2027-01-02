@@ -588,10 +588,8 @@ BACKH = dict(u=(.22, -1, -.10), el=(1, 0, 0), eb=112, tw=90)
 floor('Supported Shoulderstand', 'co lb.5 g.4 tr.3', [dict(lean=-172, bend=-4), dict(lean=-174, bend=-6)], 6.0, SLOW, {**BACKH, 'hf': 180, 'kb': 4, 'ap': 20, 'ha': 1, 'nod': 75}, **{**LEGF, **UPSD})
 floor('Plow Pose', 'lb h.7 ub.5', [dict(lean=-160, hf=290), dict(lean=-163, hf=295)], 6.0, SLOW, {'u': (.15, -.30, -1), 'el': (1, 0, 0), 'eb': 6, 'tw': 176, 'kb': 4, 'ap': 30, 'ha': 1, 'nod': 75}, **{**LEGF, **UPSD})
 
-# --- RepDB batch 13: walking and swings
+# --- RepDB batch 13: walking and swings (Walking itself now comes from upstream r_cardio)
 from sets.d_hinge import carry, stride
-WALKA = {'uL': (.12, -1, .32), 'uR': (.12, -1, -.26), 'elL': (.3, 0, -1), 'elR': (.3, 0, -1), 'ebL': 24, 'ebR': 14, 'twL': 80, 'twR': 80}
-carry('Walking', 'q g.5 ca.4 h.3', WALKA, sec=.6, rig='palm')
 ex('Heel-to-Toe Walk', 'ca co.5 ab.4 ad.4', stride({'u': (.6, -1, .05), 'el': (.3, 0, -1), 'eb': 10, 'tw': 90}, L=.15, knee=.06), 4.0, [0, .25, .5, .75], {'fw': .0, 'fo': 2, 'kn': (.08, 0, 1), 'lean': 2}, flow=True, root='high', lift=0, rig='palm')
 like('Leg Swings (Front to Back)', 'Lateral Leg Swing', 'ab ad.8 g.5', keys=[dict(haL=34, hfL=6, kbL=8, side=4), dict(haL=6, hfL=14, kbL=14), dict(haL=-22, hfL=20, kbL=10, side=-2), dict(haL=6, hfL=14, kbL=14)])
 def sandbag(g): c = lambda i: g.at('neck', i) * .45 + g.at('waist', i) * .55 + V(0, 0, .24); g.move(0, .32, .32, 0x6B5B45, lambda i: c(i) + V(-.25, 0, 0), lambda i: c(i) + V(.25, 0, 0))
